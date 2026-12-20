@@ -3,55 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffd9a8">
+<meta name="theme-color" content="#05050c">
 <link rel="icon" type="image/png" href="favicon.png">
 <title>Pipap — nástroje srdcem i kódem</title>
 <meta name="description" content="Hry, malé nástroje, taháky a klidné aplikace od Pipap. Vše zdarma, srdcem i kódem.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="Pipap — nástroje srdcem i kódem">
-<meta property="og:description" content="Hry, malé nástroje, taháky a klidné aplikace. Vše zdarma.">
+<meta property="og:description" content="Hry, aplikace a taháky zdarma. Slunce v duši, neonový Had, GAMBLE HUB i AI kostková výzva.">
 <meta property="og:url" content="https://314pap.github.io/pipap-tvorba/">
 <meta property="og:image" content="https://314pap.github.io/pipap-tvorba/og-image.jpg">
 <style>
-  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#2b2a3a;background:linear-gradient(180deg,#bfe3f2,#f7e3b8 55%,#ffd9a8);min-height:100svh}
-  main{max-width:880px;margin:0 auto;padding:48px 20px 64px;text-align:center}
-  .brand{font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#5a5870;font-size:13px}
-  h1{font-family:Georgia,serif;font-size:clamp(40px,8vw,64px);line-height:1.05;margin:14px 0 10px}
-  .lede{font-size:18px;line-height:1.6;color:#4c4a63;max-width:42ch;margin:0 auto}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:36px;text-align:left}
-  .card{display:block;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);border-radius:24px;padding:24px;color:inherit;text-decoration:none;box-shadow:0 18px 44px rgba(122,72,20,.16);backdrop-filter:blur(10px)}
-  .card:hover{transform:translateY(-2px)} .card{transition:transform .15s ease}
-  .icon{font-size:42px;line-height:1} .card h2{font-family:Georgia,serif;margin:14px 0 8px;font-size:28px}
-  .card p{margin:0;color:#5a5870;line-height:1.55;font-weight:600}
-  .go{display:inline-block;margin-top:16px;font-weight:800;color:#c75b28}
-  footer{margin-top:44px;font-family:Georgia,serif;font-size:19px;line-height:1.5}
-  footer a{color:#5a5870;font-family:system-ui,sans-serif;font-size:15px;font-weight:700}
-  @media (prefers-color-scheme:dark){body{background:linear-gradient(180deg,#10142e,#2a2a52 55%,#6b4460);color:#f6ecd9}.lede,.card p,footer a{color:#c9c2d8}.card{background:rgba(24,26,52,.58);border-color:rgba(255,233,189,.22)}.go{color:#ffb35c}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f4fa;background:#05050c;min-height:100svh;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;background:
+    radial-gradient(600px 400px at 15% 0%,rgba(255,60,120,.20),transparent 60%),
+    radial-gradient(700px 450px at 85% 10%,rgba(0,210,255,.18),transparent 60%),
+    radial-gradient(800px 500px at 50% 110%,rgba(170,90,255,.20),transparent 60%);pointer-events:none}
+  main{position:relative;max-width:920px;margin:0 auto;padding:44px 20px 64px;text-align:center}
+  .logo{width:150px;height:150px;border-radius:36px;box-shadow:0 0 34px rgba(0,220,255,.45),0 0 70px rgba(255,60,120,.35);border:2px solid rgba(255,255,255,.16)}
+  .brand{margin:20px 0 0;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#9be9ff;font-size:13px}
+  h1{font-size:clamp(44px,9vw,72px);line-height:1.02;margin:10px 0 8px;background:linear-gradient(90deg,#ff5c8a,#ffb300,#52ff8f,#00d4ff,#b45cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:clamp(19px,4vw,25px);font-weight:800;margin:0;color:#fff}
+  .lede{font-size:17px;line-height:1.6;color:#c9c9dc;max-width:46ch;margin:14px auto 0}
+  h2.section{margin:46px 0 4px;font-size:30px;text-align:left}
+  .section-note{margin:0;text-align:left;color:#9a9ab2;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:20px;text-align:left}
+  .card{display:block;background:rgba(255,255,255,.055);border:1.5px solid var(--edge,rgba(255,255,255,.16));border-radius:24px;padding:24px;color:inherit;text-decoration:none;box-shadow:0 0 24px var(--glow,rgba(0,0,0,.35));transition:transform .15s ease,box-shadow .15s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 0 38px var(--glow,rgba(0,0,0,.45))}
+  .icon{font-size:44px;line-height:1}
+  .card h3{margin:14px 0 8px;font-size:27px}
+  .card p{margin:0;color:#c9c9dc;line-height:1.55;font-weight:600}
+  .go{display:inline-block;margin-top:16px;font-weight:900;color:var(--edge,#9be9ff)}
+  .sun{--edge:#ffb35c;--glow:rgba(255,150,60,.28)}
+  .snake{--edge:#52ff8f;--glow:rgba(60,255,140,.24)}
+  .gamble{--edge:#ff5c8a;--glow:rgba(255,60,120,.28)}
+  .dice{--edge:#00d4ff;--glow:rgba(0,210,255,.26)}
+  .fb{--edge:#b45cff;--glow:rgba(170,90,255,.28)}
+  footer{margin-top:52px;font-size:19px;line-height:1.55;color:#e8e8f4}
+  footer a{color:#9be9ff;font-size:15px;font-weight:700}
 </style>
 </head>
 <body>
 <main>
+  <img class="logo" src="logo.jpg" alt="Logo Pipap — barevné neonové pí" width="150" height="150">
   <p class="brand">Tvořím srdcem i kódem</p>
   <h1>Pipap</h1>
+  <p class="sub">nástroje srdcem i kódem</p>
   <p class="lede">Hry, malé nástroje, taháky a klidné aplikace. Vše dávám zdarma, protože mi záleží na tom, aby byly užitečné i pro ostatní.</p>
 
-  <section class="grid" aria-label="Tvorba Pipap">
-    <a class="card" href="https://314pap.github.io/slunce-v-dusi/">
-      <div class="icon" aria-hidden="true">☀️</div>
-      <h2>Slunce v duši</h2>
-      <p>1 minuta klidu. Sedni si, dýchej se sluncem a na chvíli zpomal. Nádech 4, výdech 6.</p>
-      <span class="go">Vyzkoušet zdarma →</span>
-    </a>
-    <a class="card" href="https://had-pipap.vercel.app">
+  <h2 class="section">🎮 Hry</h2>
+  <p class="section-note">Neonové hry zdarma, rovnou v prohlížeči.</p>
+  <section class="grid" aria-label="Hry Pipap">
+    <a class="card snake" href="https://had-pipap.vercel.app">
       <div class="icon" aria-hidden="true">🐍</div>
-      <h2>Neonový 3D Had</h2>
+      <h3>Neonový 3D Had</h3>
       <p>Klasický had v neonovém 3D kabátě. Jak dlouhé skóre zvládneš?</p>
       <span class="go">Hrát zdarma →</span>
     </a>
-    <a class="card" href="https://www.facebook.com/pipap.tvorba">
+    <a class="card gamble" href="https://314pap.github.io/GAMBLE-HUB/">
+      <div class="icon" aria-hidden="true">🎰</div>
+      <h3>GAMBLE HUB</h3>
+      <p>Neonová retro herní platforma se šesti hrami a žebříčkem hráčů.</p>
+      <span class="go">Hrát zdarma →</span>
+    </a>
+    <a class="card dice" href="https://314pap.github.io/AI-Dice-Challenge/">
+      <div class="icon" aria-hidden="true">🎲</div>
+      <h3>AI kostková výzva</h3>
+      <p>Interaktivní kostková hra s AI osobnostmi a chatem. Troufneš si na ně?</p>
+      <span class="go">Hrát zdarma →</span>
+    </a>
+  </section>
+
+  <h2 class="section">☀️ Aplikace a klid</h2>
+  <p class="section-note">Malé nástroje pro klidnější chvíle.</p>
+  <section class="grid" aria-label="Aplikace Pipap">
+    <a class="card sun" href="https://314pap.github.io/slunce-v-dusi/">
+      <div class="icon" aria-hidden="true">☀️</div>
+      <h3>Slunce v duši</h3>
+      <p>1 minuta klidu. Sedni si, dýchej se sluncem a na chvíli zpomal. Nádech 4, výdech 6.</p>
+      <span class="go">Vyzkoušet zdarma →</span>
+    </a>
+    <a class="card fb" href="https://www.facebook.com/pipap.tvorba">
       <div class="icon" aria-hidden="true">❤️</div>
-      <h2>Novinky na Facebooku</h2>
+      <h3>Novinky na Facebooku</h3>
       <p>Nové hry, nástroje, taháky a zákulisí tvorby. Sleduj stránku Pipap – nástroje srdcem i kódem.</p>
       <span class="go">Sledovat →</span>
     </a>
