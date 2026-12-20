@@ -12,6 +12,7 @@ Centrální rozcestník tvorby Pipap: hry, malé nástroje, taháky a klidné ap
 ## ☀️ Aplikace a klid
 - ☀️ [Slunce v duši](https://314pap.github.io/slunce-v-dusi/) — 1 minuta klidu
 - ❤️ [Pipap na Facebooku](https://www.facebook.com/pipap.tvorba)
+- ☕ [Podpořit Pipap kafem](https://buymeacoffee.com/pipap)
 
 Pipap  
 Slunce v duši ☀️
