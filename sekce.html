@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b12">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <title>Hry a aplikace — Pipap</title>
+  <meta name="description" content="Hry, aplikace, nástroje a návody od Pipap.">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body data-page="section">
+  <a class="skip-link" href="#main">Přeskočit na obsah</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Pipap — úvodní stránka">
+        <img src="logo.jpg" alt="" width="44" height="44">
+        <span><strong>Pipap</strong><small>Tvořím srdcem i kódem</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Hlavní navigace">
+        <a href="index.html" data-nav="home">Novinky</a>
+        <a href="sekce.html?category=games" data-nav="games">Hry</a>
+        <a href="sekce.html?category=apps" data-nav="apps">Aplikace</a>
+        <a href="sekce.html?category=tools" data-nav="tools">Nástroje</a>
+        <a href="sekce.html?category=guides" data-nav="guides">Návody</a>
+      </nav>
+    </header>
+    <main id="main">
+      <a class="back-link" href="index.html">← Zpět na novinky</a>
+      <section class="page-intro page-intro-compact">
+        <div>
+          <h1 id="section-title">Tvorba Pipap</h1>
+          <p id="section-description">Načítám obsah…</p>
+        </div>
+      </section>
+      <section class="section-tools" aria-label="Vyhledávání v sekci">
+        <label class="field-label" for="section-search">Hledat v této sekci</label>
+        <input id="section-search" class="search-input" type="search" placeholder="Název nebo téma…" autocomplete="off">
+        <p id="section-status" class="screen-reader-only" role="status" aria-live="polite"></p>
+        <p id="section-empty" class="empty-state" hidden>V této sekci nic neodpovídá hledání.</p>
+        <div id="section-list" class="section-list"></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <span>Pipap — tvořím srdcem i kódem</span>
+      <a href="https://www.facebook.com/pipap.tvorba" target="_blank" rel="noopener noreferrer">Facebook Pipap</a>
+      <a href="https://pipap.cz/" target="_blank" rel="noopener noreferrer">pipap.cz</a>
+    </footer>
+  </div>
+</body>
+</html>

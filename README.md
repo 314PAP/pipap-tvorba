@@ -1,16 +1,21 @@
-# Pipap — nástroje srdcem i kódem ❤️💻
+# Pipap — nástroje srdcem i kódem
 
-Rozcestník tvorby Pipap: hry, aplikace, nástroje, návody a všech 24 vlastních příspěvků z Facebook stránky.
+Přehledný rozcestník Pipap: úvodní stránka obsahuje kompaktní feed 26 příspěvků z Facebooku. Hry, aplikace, nástroje a návody mají vlastní sekce.
 
 ▶️ **Otevřít:** https://314pap.github.io/pipap-tvorba/
 
 ## Obsah
 
-Karty jsou rozdělené do záložek Hry, Aplikace, Nástroje, Návody a taháky, Srdcem a Ostatní. Vyhledávání prohledává všechny záložky a ignoruje diakritiku i velikost písmen. U her a aplikací jsou odkazy na veřejný zdrojový kód a tlačítko pro zkopírování jeho adresy; soukromý zdrojový kód není vystaven.
+- `index.html` zobrazuje novinky, vyhledávání a filtry; starší příspěvky lze rozbalit.
+- `sekce.html?category=games|apps|tools|guides` zobrazuje samostatný katalog.
+- `navod.html?id=...` odděluje postup od kopírovatelného kódu.
+- `assets/catalog.js` obsahuje položky a odkazy, `assets/guides.js` návody a `assets/snippets/` zdrojové soubory.
+
+Hry a aplikace se otevírají přímo z karty. Další odkazy, zdrojové příspěvky a lajky jsou v rozbalené části. Soukromý zdrojový kód není vystaven.
 
 ## Firebase lajky
 
-Sdílené lajky ukládá Cloud Firestore projektu `tvorba-rozcestnik`. Web používá Firebase Anonymous Authentication; každý návštěvník může dát jednu reakci na položku a později ji odebrat. Firestore pravidla v `firestore.rules` dovolují veřejné načítání počtu, ale zápis pouze přihlášenému anonymnímu uživateli do vlastního dokumentu. Počítadlo si nelze klientem navýšit.
+Sdílené lajky ukládá Cloud Firestore projektu `tvorba-rozcestnik`. Firebase se načítá až po rozkliknutí části s lajky; web používá anonymní přihlášení a každý návštěvník může dát jednu reakci na položku a později ji odebrat. Firestore pravidla v `firestore.rules` dovolují veřejné načítání počtu, ale zápis pouze přihlášenému anonymnímu uživateli do vlastního dokumentu. Počítadlo si nelze klientem navýšit.
 
 Projekt zůstává na Firebase Spark (bezplatném) tarifu. Nebyl povolen přechod na Blaze, placené plánované zálohy ani automatické mazání anonymních účtů. Bezplatné limity se neúčtují navíc; po jejich vyčerpání mohou Firebase požadavky dočasně přestat fungovat. Kód obsahuje pouze veřejnou konfiguraci webové aplikace, nikdy service-account klíč.
 
@@ -26,8 +31,9 @@ GitHub Pages nasazuje větev `main` z kořene repozitáře; každý push do `mai
 
 ## Odkazy
 
-- [Hry](https://314pap.github.io/vanocni-preziti/)
-- [Aplikace Slunce v duši](https://314pap.github.io/slunce-v-dusi/)
+- [Sekce her](https://314pap.github.io/pipap-tvorba/sekce.html?category=games)
+- [Sekce aplikací](https://314pap.github.io/pipap-tvorba/sekce.html?category=apps)
+- [Sekce návodů](https://314pap.github.io/pipap-tvorba/sekce.html?category=guides)
 - [Facebook Pipap](https://www.facebook.com/pipap.tvorba)
 - [Podpořit Pipap kafem](https://buymeacoffee.com/pipap)
 
