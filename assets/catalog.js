@@ -28,16 +28,6 @@ export const sections = {
 
 export const items = [
   {
-    id: "pinned-directory",
-    category: "other",
-    date: "2026-12-21",
-    title: "Rozcestník Pipap",
-    description: "Připnutý příspěvek: hry, aplikace a další tvorba přehledně na jednom místě.",
-    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid037fqZxbwGdjHrBKEeoAYfCkSMRmN4xGzJxAGKDsKd7bDegdAFrFSjQyMhCy7X1pGAl",
-    image: "assets/news/fb-pinned-directory.jpg",
-    links: [["Otevřít rozcestník", "https://314pap.github.io/pipap-tvorba/"]]
-  },
-  {
     id: "vanocni-preziti",
     category: "games",
     date: "2026-12-21",
@@ -49,15 +39,6 @@ export const items = [
     primaryLabel: "Hrát zdarma",
     links: [["Zobrazit kód", "https://github.com/314PAP/vanocni-preziti", "code"]],
     likeId: "vanocni-preziti"
-  },
-  {
-    id: "profile-intro",
-    category: "other",
-    date: "2026-12-20",
-    title: "Tvořím srdcem i kódem",
-    description: "Úvodní příspěvek o tvorbě Pipap, hrách, aplikacích a nástrojích pro ostatní.",
-    post: "https://www.facebook.com/61573827497355/posts/pfbid02umxVM7drHMkXeA4fxgPcY4sgVBVJPv1bAjfATKmwmbK7jGKC7xFSnSrrM2dFpjt4l/",
-    postSource: "profil"
   },
   {
     id: "slunce-v-dusi",

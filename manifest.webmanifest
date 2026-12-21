@@ -1,0 +1,24 @@
+{
+  "name": "Pipap — Tvořím srdcem i kódem",
+  "short_name": "Pipap",
+  "description": "Hry, aplikace, nástroje a návody od Pipap.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090812",
+  "theme_color": "#090812",
+  "icons": [
+    {
+      "src": "assets/icons/pipap-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/pipap-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

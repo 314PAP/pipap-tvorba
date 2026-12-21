@@ -4,7 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090812">
+  <meta name="mobile-web-app-capable" content="yes">
   <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/pipap-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pipap">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="assets/site.css">
   <title>Novinky z tvorby — Pipap</title>
   <meta name="description" content="Novinky a příspěvky Pipap. Hry, aplikace, nástroje a návody přehledně na jednom místě.">
@@ -15,6 +21,7 @@
   <meta property="og:url" content="https://314pap.github.io/pipap-tvorba/">
   <meta property="og:image" content="https://314pap.github.io/pipap-tvorba/og-image.jpg">
   <script type="module" src="assets/app.js"></script>
+  <script type="module" src="assets/pwa.js"></script>
   <script type="module" src="assets/motion.js"></script>
 </head>
 <body data-page="home">
@@ -25,6 +32,10 @@
         <img src="logo.jpg" alt="" width="44" height="44">
         <span><strong>Pipap</strong><small>Tvořím srdcem i kódem</small></span>
       </a>
+      <div class="pwa-actions" aria-label="Instalace a aktualizace">
+        <button id="install-app" class="button install-button" type="button">Instalovat aplikaci</button>
+        <button id="update-app" class="button update-button" type="button" aria-label="Aktualizovat Pipap" hidden>Aktualizovat</button>
+      </div>
       <nav class="site-nav" aria-label="Hlavní navigace">
         <a href="index.html" data-nav="home">Novinky</a>
         <a href="sekce.html?category=games" data-nav="games">Hry</a>
@@ -33,6 +44,7 @@
         <a href="sekce.html?category=guides" data-nav="guides">Návody</a>
       </nav>
     </header>
+    <p id="pwa-status" class="pwa-status" role="status" aria-live="polite" hidden></p>
 
     <main id="main">
       <section class="page-intro">

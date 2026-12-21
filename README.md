@@ -1,6 +1,6 @@
 # Pipap — nástroje srdcem i kódem
 
-Přehledný rozcestník Pipap: úvodní stránka obsahuje kompaktní feed 26 příspěvků z Facebooku. Hry, aplikace, nástroje a návody mají vlastní sekce.
+Přehledný rozcestník Pipap: úvodní stránka obsahuje kompaktní feed 24 vybraných příspěvků z Facebooku. Hry, aplikace, nástroje a návody mají vlastní sekce.
 
 ▶️ **Otevřít:** https://314pap.github.io/pipap-tvorba/
 
@@ -14,6 +14,8 @@ Přehledný rozcestník Pipap: úvodní stránka obsahuje kompaktní feed 26 př
 Hry a aplikace se otevírají přímo z karty. Další odkazy, zdrojové příspěvky i lajky jsou vidět rovnou; počty lajků se načítají, až když se karta přiblíží k obrazovce. Náhledy Facebookových příspěvků jsou uložené lokálně v `assets/news/`. Soukromý zdrojový kód není vystaven.
 
 Seznamy používají animaci při načtení z připnuté knihovny Motion přes jsDelivr. Při nastavení `prefers-reduced-motion` se animace nespustí.
+
+Web lze nainstalovat jako PWA. Service worker používá síť přednostně a uloženou statickou kopii jako offline zálohu. Pokud čeká nová verze service workeru, zobrazí se v hlavičce tlačítko aktualizace; jeho spuštění verzi aktivuje a obnoví stránku. Při změně cache aplikace zvyš `CACHE_NAME` v `sw.js`, aby prohlížeče poznaly novou verzi. PWA ikony v `assets/icons/` vycházejí z původního loga `logo.jpg`.
 
 ## Firebase lajky
 
