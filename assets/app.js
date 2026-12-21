@@ -138,7 +138,7 @@ async function loadLike(button) {
   try {
     const session = await getFirebaseSession();
     await refreshLike(button, session);
-    likeStatus(button, "Počet lajků je aktuální.");
+    likeStatus(button, "");
   } catch (error) {
     button.disabled = false;
     button.dataset.ready = "false";
@@ -163,7 +163,7 @@ async function toggleLike(button) {
       await firestoreModule.setDoc(userRef, { createdAt: firestoreModule.serverTimestamp() });
     }
     await refreshLike(button, session);
-    likeStatus(button, "Lajk je uložen.");
+    likeStatus(button, "");
   } catch (error) {
     button.disabled = false;
     likeStatus(button, "Lajk se nepodařilo uložit. Zkus to znovu.", true);
@@ -172,13 +172,20 @@ async function toggleLike(button) {
 }
 
 function attachLikeControls(container) {
-  for (const button of container.querySelectorAll("[data-like]")) {
-    const details = button.closest("details");
-    if (!details) continue;
+  const observer = "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const button = entry.target;
+        observer.unobserve(button);
+        if (button.dataset.ready !== "true") void loadLike(button);
+      }
+    }, { rootMargin: "120px" })
+    : null;
 
-    details.addEventListener("toggle", () => {
-      if (details.open && button.dataset.ready !== "true") void loadLike(button);
-    });
+  for (const button of container.querySelectorAll("[data-like]")) {
+    if (observer) observer.observe(button);
+    else void loadLike(button);
     button.addEventListener("click", () => {
       if (button.dataset.ready !== "true") {
         void loadLike(button);
@@ -191,30 +198,31 @@ function attachLikeControls(container) {
 
 function makeLikeArea(item) {
   const area = makeElement("div", "like-area");
-  const button = makeElement("button", "like-button", "Načíst lajky");
+  const button = makeElement("button", "like-button", "Načítám lajky…");
   button.type = "button";
   button.dataset.like = item.likeId;
   button.dataset.ready = "false";
   button.setAttribute("aria-pressed", "false");
-  const status = makeElement("p", "like-status", "Lajky se načtou po rozkliknutí.");
+  const status = makeElement("p", "like-status");
   status.setAttribute("aria-live", "polite");
   area.append(button, status);
   return area;
 }
 
-function makeExtras(item) {
-  const links = (item.links || []).filter(([, href]) => href !== item.appUrl && href !== item.post);
-  if (!item.post && !links.length && !item.likeId) return null;
+function makeCardSupport(item) {
+  const action = getAction(item);
+  const links = (item.links || []).filter(([, href]) => href !== action?.href && href !== item.post);
+  if (!action && !item.post && !links.length && !item.likeId && !item.privateCode) return null;
 
-  const details = makeElement("details", "extras");
-  const summary = makeElement("summary", "", item.likeId ? "Další odkazy a lajky" : "Další odkazy");
-  const content = makeElement("div", "extras-content");
-  if (item.privateCode) content.append(makeElement("p", "private-note", "Zdrojový kód této hry není veřejně dostupný."));
-  for (const [label, href] of links) content.append(makeLink(label, href));
-  if (item.post) content.append(makeLink(item.postSource === "profil" ? "Zdrojový příspěvek na profilu" : "Zdrojový příspěvek na Facebooku", item.post));
-  if (item.likeId) content.append(makeLikeArea(item));
-  details.append(summary, content);
-  return details;
+  const support = makeElement("div", "card-support");
+  if (action) setAction(support, item);
+  if (item.privateCode) support.append(makeElement("p", "private-note", "Zdrojový kód není veřejně dostupný."));
+  for (const [label, href] of links) support.append(makeLink(label, href));
+  if (item.post && item.post !== action?.href) {
+    support.append(makeLink(item.postSource === "profil" ? "Zdrojový příspěvek na profilu" : "Zdrojový příspěvek na Facebooku", item.post));
+  }
+  if (item.likeId) support.append(makeLikeArea(item));
+  return support;
 }
 
 function setAction(container, item) {
@@ -247,11 +255,8 @@ function makeNewsCard(item) {
   if (action) heading.append(makeLink(item.title, action.href, "", action.external));
   else heading.textContent = item.title;
   body.append(heading, makeElement("p", "story-description", item.description));
-  const actions = makeElement("div", "story-actions");
-  setAction(actions, item);
-  const extras = makeExtras(item);
-  if (extras) actions.append(extras);
-  body.append(actions);
+  const support = makeCardSupport(item);
+  if (support) body.append(support);
   card.append(body);
   return card;
 }
@@ -280,11 +285,8 @@ function makeProjectRow(item) {
   if (action) heading.append(makeLink(item.title, action.href, "", action.external));
   else heading.textContent = item.title;
   body.append(heading, makeElement("p", "project-description", item.description));
-  const actions = makeElement("div", "project-actions");
-  setAction(actions, item);
-  const extras = makeExtras(item);
-  if (extras) actions.append(extras);
-  body.append(actions);
+  const support = makeCardSupport(item);
+  if (support) body.append(support);
   row.append(body);
   return row;
 }

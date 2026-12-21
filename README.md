@@ -11,11 +11,13 @@ Přehledný rozcestník Pipap: úvodní stránka obsahuje kompaktní feed 26 př
 - `navod.html?id=...` odděluje postup od kopírovatelného kódu.
 - `assets/catalog.js` obsahuje položky a odkazy, `assets/guides.js` návody a `assets/snippets/` zdrojové soubory.
 
-Hry a aplikace se otevírají přímo z karty. Další odkazy, zdrojové příspěvky a lajky jsou v rozbalené části. Soukromý zdrojový kód není vystaven.
+Hry a aplikace se otevírají přímo z karty. Další odkazy, zdrojové příspěvky i lajky jsou vidět rovnou; počty lajků se načítají, až když se karta přiblíží k obrazovce. Náhledy Facebookových příspěvků jsou uložené lokálně v `assets/news/`. Soukromý zdrojový kód není vystaven.
+
+Seznamy používají animaci při načtení z připnuté knihovny Motion přes jsDelivr. Při nastavení `prefers-reduced-motion` se animace nespustí.
 
 ## Firebase lajky
 
-Sdílené lajky ukládá Cloud Firestore projektu `tvorba-rozcestnik`. Firebase se načítá až po rozkliknutí části s lajky; web používá anonymní přihlášení a každý návštěvník může dát jednu reakci na položku a později ji odebrat. Firestore pravidla v `firestore.rules` dovolují veřejné načítání počtu, ale zápis pouze přihlášenému anonymnímu uživateli do vlastního dokumentu. Počítadlo si nelze klientem navýšit.
+Sdílené lajky ukládá Cloud Firestore projektu `tvorba-rozcestnik`. Firebase se načítá až ve chvíli, kdy se karta s lajkem přiblíží k obrazovce; web používá anonymní přihlášení a každý návštěvník může dát jednu reakci na položku a později ji odebrat. Firestore pravidla v `firestore.rules` dovolují veřejné načítání počtu, ale zápis pouze přihlášenému anonymnímu uživateli do vlastního dokumentu. Počítadlo si nelze klientem navýšit.
 
 Projekt zůstává na Firebase Spark (bezplatném) tarifu. Nebyl povolen přechod na Blaze, placené plánované zálohy ani automatické mazání anonymních účtů. Bezplatné limity se neúčtují navíc; po jejich vyčerpání mohou Firebase požadavky dočasně přestat fungovat. Kód obsahuje pouze veřejnou konfiguraci webové aplikace, nikdy service-account klíč.
 

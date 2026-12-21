@@ -14,7 +14,7 @@ export const sections = {
   },
   apps: {
     title: "Aplikace",
-    description: "Malé aplikace a užitečné nápady. Odkazy na zdrojový kód a lajky najdeš po rozkliknutí."
+    description: "Malé aplikace a užitečné nápady. Odkazy, zdrojové příspěvky a lajky najdeš přímo u jednotlivých karet."
   },
   tools: {
     title: "Nástroje a skripty",
@@ -34,6 +34,7 @@ export const items = [
     title: "Rozcestník Pipap",
     description: "Připnutý příspěvek: hry, aplikace a další tvorba přehledně na jednom místě.",
     post: "https://www.facebook.com/pipap.tvorba/posts/pfbid037fqZxbwGdjHrBKEeoAYfCkSMRmN4xGzJxAGKDsKd7bDegdAFrFSjQyMhCy7X1pGAl",
+    image: "assets/news/fb-pinned-directory.jpg",
     links: [["Otevřít rozcestník", "https://314pap.github.io/pipap-tvorba/"]]
   },
   {
@@ -96,6 +97,7 @@ export const items = [
     title: "ApolloConsoleMission",
     description: "Parodická animace raketového startu v konzoli prohlížeče — nejde o skutečné záběry NASA.",
     post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0TeZQTMUPVswtVA3S7R1pnTRUCWyiwb6Arfxe6cscFU3RSquSUaWhwRZz7gqofwjSl",
+    image: "assets/news/fb-apollo-console-mission.jpg",
     guideId: "apollo-console-mission"
   },
   {
@@ -118,6 +120,7 @@ export const items = [
     title: "StreamCo2Meter",
     description: "Vizuální orientační odhad CO₂ při sledování YouTube; nejde o měření skutečné spotřeby.",
     post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0Q4x7k5ipfb3FhvNMiNkhgPMWV5Y1gEyyVA7DSkfYajrGsgSu5rf1NnKm6gkb8Jjel",
+    image: "assets/news/fb-streamco2meter.jpg",
     guideId: "streamco2meter"
   },
   {
@@ -127,6 +130,7 @@ export const items = [
     title: "Enter the Matrix...",
     description: "Efekt digitálního deště znaků spuštěný v konzoli prohlížeče.",
     post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0D3R83Fzc8gbna82Q92qsBymp5R2Jk4nctxAq8YVj2d1psk6WPtUMWnVu6Y4m1B4gl",
+    image: "assets/news/fb-matrix-terminal.jpg",
     guideId: "matrix-terminal"
   },
   {
@@ -136,6 +140,7 @@ export const items = [
     title: "YouTube SCROLLER",
     description: "Ovládací panel pro YouTube Shorts, který posouvá stránku podle zvoleného intervalu.",
     post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0GSKgfuRMpqimBJ1tNao8WUPxPG3hou7kAh2xcFwBRmJpUFiWz1Q8ov4aERaSXarsl",
+    image: "assets/news/fb-youtube-scroller.jpg",
     guideId: "youtube-scroller",
     links: [["Otevřít YouTube Shorts", "https://www.youtube.com/shorts/"]]
   },
@@ -146,6 +151,7 @@ export const items = [
     title: "Vylepši své AI asistenty",
     description: "Návod, jak zprovoznit a vyladit AI asistenta Gemini.",
     post: "https://www.facebook.com/pipap.tvorba/posts/pfbid02eDZ8fhuD1B9fuMc5su4BQvw5qy4JceWvHCXkbgou1JdG42PtT99t4TVsAV6r5fe3l",
+    image: "assets/news/fb-gemini-guide.jpg",
     links: [["Otevřít Gemini", "https://gemini.google.com/"]]
   },
   {
@@ -177,6 +183,7 @@ export const items = [
     title: "PurrPing",
     description: "Jednoduchý Linuxový ping s kočičími zvuky a položkou v nabídce aplikací.",
     post: "https://www.facebook.com/pipap.tvorba/posts/pfbid02uCYFeLKv3GqWnhQGz89JmoQPajwKLniGX9RZ7HB8jkUQ5LjKz6wtXkJGVe98AUjql",
+    image: "assets/news/fb-purrping.jpg",
     guideId: "purrping",
     links: [
       ["Stáhnout zvuk purr.mp3", "https://drive.google.com/file/d/1Yd8tF3L8VYzIuAG1UlUyPITj007gT2EH/view?usp=sharing"],
@@ -190,6 +197,7 @@ export const items = [
     title: "Mnau Kalkulačka",
     description: "Linuxový spouštěč kalkulačky KCalc s kočičím zvukem.",
     post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0EB3y74bA5xGziuPP1E53b5rx7dR8VTznm4besFqdLZGeDxq7xCgiDefKsmHKDvhyl",
+    image: "assets/news/fb-mnau-kalkulacka.jpg",
     guideId: "mnau-kalkulacka",
     links: [["Stáhnout soubor na Google Drive", "https://drive.google.com/file/d/1FiKZFgfSzVL7-LpMVk6_Px3kHwxu91zU/view?usp=sharing"]]
   },
@@ -209,6 +217,7 @@ export const items = [
     title: "Noční režim / Night Light",
     description: "Jak zapnout noční osvětlení ve Windows 10.",
     post: "https://www.facebook.com/pipap.tvorba/posts/pfbid02nAe6Jc2nRPJnVPSNpVDr4e6Lyg4Y4XziUKeWBJjiHoYUTB9oM7JAEjZe2j7eEyuJl",
+    image: "assets/news/fb-night-light.jpg",
     links: [["Otevřít návod na Google Drive", "https://drive.google.com/file/d/1eTIE-JiCjoJ0Wkwj5GD2huj0EU4uya9F/view?usp=sharing"]]
   },
   {
@@ -218,6 +227,7 @@ export const items = [
     title: "ScreenShot pro macOS",
     description: "Tip na snímky obrazovky na Macu s Karabiner-Elements.",
     post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0C4C1T4Whfmn1FMyzdZ4vCyJzFscCPHGRLbZxZH11PEteuqZ5oQGFHwEnWMtywQTFl",
+    image: "assets/news/fb-mac-screenshot.jpg",
     links: [
       ["Karabiner-Elements", "https://karabiner-elements.pqrs.org/"],
       ["Stáhnout soubor na Google Drive", "https://drive.google.com/file/d/11X9pQVwtXA2GPFlBn9uHZABcnzf783zn/view?usp=sharing"]
@@ -229,7 +239,8 @@ export const items = [
     date: "2025-06-02",
     title: "Restart KDE Plasma",
     description: "Rychlý tip, jak restartovat prostředí KDE Plasma v Linuxu.",
-    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid02ZE9YEdrSpgmcqp3iyLVeNoTVkovrHce7MNTvEVgpVWw4unBv5eioY7WdzxPoXKi4l"
+    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid02ZE9YEdrSpgmcqp3iyLVeNoTVkovrHce7MNTvEVgpVWw4unBv5eioY7WdzxPoXKi4l",
+    image: "assets/news/fb-restart-kde.jpg"
   },
   {
     id: "linux-backup-drive",
@@ -237,7 +248,8 @@ export const items = [
     date: "2025-06-01",
     title: "Zálohování na Google Disk",
     description: "Tipy pro zálohování souborů na Google Disku v Linuxu.",
-    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid02cUKLoqG8QYcbRU4GBDKaFKCDgZJpFiUDKE3GXdhAq91hhk3ANAkiuha8HQ25bp3Hl"
+    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid02cUKLoqG8QYcbRU4GBDKaFKCDgZJpFiUDKE3GXdhAq91hhk3ANAkiuha8HQ25bp3Hl",
+    image: "assets/news/fb-linux-backup-drive.jpg"
   },
   {
     id: "double-commander",
@@ -245,7 +257,8 @@ export const items = [
     date: "2025-06-01",
     title: "Double Commander",
     description: "Tip na praktický dvoupanelový správce souborů pro Linux.",
-    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0ZdJSrpkq4ykwVZBu5A32qX25jisV2fsbGxCFhzvwemBepFV3BXcc6g5qKqHcMTL6l"
+    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0ZdJSrpkq4ykwVZBu5A32qX25jisV2fsbGxCFhzvwemBepFV3BXcc6g5qKqHcMTL6l",
+    image: "assets/news/fb-double-commander.jpg"
   },
   {
     id: "voice-diary",
@@ -253,7 +266,8 @@ export const items = [
     date: "2025-06-01",
     title: "Rychlý hlasový deník",
     description: "Nápad na rychlé zaznamenávání myšlenek v Androidu hlasem.",
-    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0sZXa5Ec9ntcc47qx6aeGsDkqwRguvfuRVM7J9RJEARPjYhDZNEEG1BuL9E958Jptl"
+    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0sZXa5Ec9ntcc47qx6aeGsDkqwRguvfuRVM7J9RJEARPjYhDZNEEG1BuL9E958Jptl",
+    image: "assets/news/fb-voice-diary.jpg"
   },
   {
     id: "herbal-guide",
@@ -262,6 +276,7 @@ export const items = [
     title: "Bylinkový tahák — louky a pastviny",
     description: "Tahák k bylinám z luk a pastvin: kopřiva, pampeliška, sedmikráska a další.",
     post: "https://www.facebook.com/pipap.tvorba/posts/pfbid023LDgt7ZnwUbFKFFJagyymAKrGrR66CvrejUhtX3Mh84KN6uodTLHV7QsQyFANkzul",
+    image: "assets/news/fb-herbal-guide.jpg",
     links: [["Otevřít tahák na Google Drive", "https://drive.google.com/file/d/1C9AdYiYsxSKQZLJAxm--1iepXZaoG0-s/view?usp=sharing"]]
   },
   {
@@ -270,7 +285,8 @@ export const items = [
     date: "2025-05-30",
     title: "AUM GANESHA",
     description: "Meditační mantra pro klidnou chvíli.",
-    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0eNcvukSfVXSayiTWUxZXmFBQhJxTALHQrHCjeT2bpVpz98kyvDfxSVojqTUbGHinl"
+    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0eNcvukSfVXSayiTWUxZXmFBQhJxTALHQrHCjeT2bpVpz98kyvDfxSVojqTUbGHinl",
+    image: "assets/news/fb-aum-ganesha.jpg"
   },
   {
     id: "jhvH",
@@ -278,7 +294,8 @@ export const items = [
     date: "2025-05-17",
     title: "JHVH — יהוה",
     description: "Duchovní a meditativní příspěvek.",
-    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid02xLA2gc6Dm3W5ndJUTSwafUhqGQ8TxiPDLPqvuJhZWwLaxx3GqYjA1wYRpYyVyTyJl"
+    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid02xLA2gc6Dm3W5ndJUTSwafUhqGQ8TxiPDLPqvuJhZWwLaxx3GqYjA1wYRpYyVyTyJl",
+    image: "assets/news/fb-jhvH.jpg"
   },
   {
     id: "dna-mozek-srdce",
@@ -286,7 +303,8 @@ export const items = [
     date: "2025-05-17",
     title: "Možná už to tu bylo...",
     description: "Zamyšlení nad DNA, mozkem a srdcem.",
-    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0rUJ5RtceGJ8fasbzXEDwAFqdrZ9YQKLQLsDsaTg7zzh8L9qvBjAbiEsGq7X2MSWWl"
+    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0rUJ5RtceGJ8fasbzXEDwAFqdrZ9YQKLQLsDsaTg7zzh8L9qvBjAbiEsGq7X2MSWWl",
+    image: "assets/news/fb-dna-mozek-srdce.jpg"
   },
   {
     id: "pipap-cz",
