@@ -65,7 +65,7 @@ Kontrola 21. 12. 2026: stránka prošla celá až dolů, celkem **25 publikovan�
     - Příspěvek: https://www.facebook.com/pipap.tvorba/posts/pfbid02eDZ8fhuD1B9fuMc5su4BQvw5qy4JceWvHCXkbgou1JdG42PtT99t4TVsAV6r5fe3l
     - Odkaz: https://gemini.google.com/
 
-12. **Fotky do PDF přes ImageMagick (Linux)** — 30. 7. 2025
+12. **Fotky do Full HD s ImageMagickem (Linux)** — zmenšení fotek na 1920 px na delší straně se zachováním struktury složek — 30. 7. 2025
     - Příspěvek: https://www.facebook.com/pipap.tvorba/posts/pfbid0kFTveGyGvyRtdR1YVdt3TS6f7zSKF6JmkUQhpayknMFr6Vc4XpmupBfwJDb7AbXRl
 
 13. **Podkást – tahák k ukládání na Google Drive** — 2. 7. 2025
