@@ -1,420 +1,406 @@
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-const svgNamespace = "http://www.w3.org/2000/svg";
+const coarsePointer = window.matchMedia("(pointer: coarse)");
 
-if (finePointer.matches) {
+const MAX_PULSES = 4;
+
+const VERTEX_SHADER = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = vec4(position.xy, 0.0, 1.0);
+  }
+`;
+
+const FRAGMENT_SHADER = /* glsl */ `
+  precision highp float;
+
+  varying vec2 vUv;
+
+  uniform vec2 uResolution;
+  uniform float uTime;
+  uniform vec2 uMouse;
+  uniform float uMouseActive;
+  uniform float uReducedMotion;
+  uniform float uIdleScan;
+  uniform vec4 uPulses[4];
+
+  float hash21(vec2 p) {
+    p = fract(p * vec2(234.34, 435.345));
+    p += dot(p, p + 34.23);
+    return fract(p.x * p.y);
+  }
+
+  float sdSegment(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a;
+    vec2 ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-5), 0.0, 1.0);
+    return length(pa - ba * h);
+  }
+
+  // Exact 5 neon tetromino colors from the uploaded Pi logo
+  vec3 piPalette(float t) {
+    t = fract(t);
+    vec3 pink   = vec3(1.000, 0.122, 0.431); // #ff1f6e
+    vec3 orange = vec3(1.000, 0.420, 0.102); // #ff6b1a
+    vec3 yellow = vec3(1.000, 0.902, 0.000); // #ffe600
+    vec3 green  = vec3(0.000, 0.910, 0.333); // #00e855
+    vec3 cyan   = vec3(0.000, 0.659, 1.000); // #00a8ff
+
+    float x = t * 5.0;
+    if (x < 1.0) return mix(pink, orange, smoothstep(0.0, 1.0, x));
+    if (x < 2.0) return mix(orange, yellow, smoothstep(1.0, 2.0, x));
+    if (x < 3.0) return mix(yellow, green, smoothstep(2.0, 3.0, x));
+    if (x < 4.0) return mix(green, cyan, smoothstep(3.0, 4.0, x));
+    return mix(cyan, pink, smoothstep(4.0, 5.0, x));
+  }
+
+  // Returns vec4(traceIntensity, viaRing, flowCoord, cellSeed)
+  vec4 pcbLayer(vec2 fragPx, float cellSize, float lineWidth) {
+    vec2 g = fragPx / cellSize;
+    vec2 id = floor(g);
+    vec2 uv = fract(g) - 0.5;
+
+    float h = hash21(id);
+    float h2 = hash21(id + 17.31);
+
+    float d = 10.0;
+    float via = 10.0;
+    float flow = 0.0;
+
+    if (h < 0.24) {
+      d = min(d, sdSegment(uv, vec2(-0.5, 0.0), vec2(0.5, 0.0)));
+      flow = uv.x + 0.5;
+      if (h2 > 0.45) {
+        float dir = h2 > 0.72 ? 0.5 : -0.5;
+        d = min(d, sdSegment(uv, vec2(0.0, 0.0), vec2(0.0, dir)));
+        via = min(via, abs(length(uv) - 0.11));
+      }
+    } else if (h < 0.48) {
+      d = min(d, sdSegment(uv, vec2(0.0, -0.5), vec2(0.0, 0.5)));
+      flow = uv.y + 0.5;
+      if (h2 > 0.45) {
+        float dir = h2 > 0.72 ? 0.5 : -0.5;
+        d = min(d, sdSegment(uv, vec2(0.0, 0.0), vec2(dir, 0.0)));
+        via = min(via, abs(length(uv) - 0.11));
+      }
+    } else if (h < 0.70) {
+      float sx = h2 > 0.5 ? 1.0 : -1.0;
+      float sy = hash21(id + 5.7) > 0.5 ? 1.0 : -1.0;
+      vec2 p1 = vec2(-0.5 * sx, 0.0);
+      vec2 p2 = vec2(-0.18 * sx, 0.0);
+      vec2 p3 = vec2(0.0, 0.18 * sy);
+      vec2 p4 = vec2(0.0, 0.5 * sy);
+      d = min(d, sdSegment(uv, p1, p2));
+      d = min(d, sdSegment(uv, p2, p3));
+      d = min(d, sdSegment(uv, p3, p4));
+      via = min(via, abs(length(uv - p2) - 0.085));
+      flow = (uv.x * sx + uv.y * sy) * 0.5 + 0.5;
+    } else if (h < 0.88) {
+      d = min(d, sdSegment(uv, vec2(-0.5, -0.18), vec2(0.5, -0.18)));
+      d = min(d, sdSegment(uv, vec2(-0.5, 0.18), vec2(0.5, 0.18)));
+      via = min(via, abs(length(uv - vec2(0.0, -0.18)) - 0.075));
+      via = min(via, abs(length(uv - vec2(0.0, 0.18)) - 0.075));
+      flow = uv.x + 0.5 + step(0.0, uv.y) * 0.35;
+    } else {
+      d = min(d, sdSegment(uv, vec2(-0.5, 0.0), vec2(-0.16, 0.0)));
+      d = min(d, sdSegment(uv, vec2(0.16, 0.0), vec2(0.5, 0.0)));
+      d = min(d, sdSegment(uv, vec2(0.0, -0.5), vec2(0.0, -0.16)));
+      d = min(d, sdSegment(uv, vec2(0.0, 0.16), vec2(0.0, 0.5)));
+      vec2 box = abs(uv) - vec2(0.16);
+      float boxEdge = abs(length(max(box, 0.0)) + min(max(box.x, box.y), 0.0));
+      d = min(d, boxEdge);
+      via = min(via, abs(length(uv) - 0.07));
+      flow = length(uv) * 1.4;
+    }
+
+    float traceSharp = 1.0 - smoothstep(lineWidth, lineWidth + 0.028, d);
+    float traceGlow  = 1.0 - smoothstep(lineWidth, lineWidth + 0.16, d);
+    float viaSharp   = 1.0 - smoothstep(0.018, 0.045, via);
+
+    float trace = clamp(traceSharp + traceGlow * 0.48, 0.0, 1.45);
+    return vec4(trace, viaSharp, flow, h);
+  }
+
+  void main() {
+    vec2 fragPx = gl_FragCoord.xy;
+    vec2 aspectUv = fragPx / max(uResolution.x, uResolution.y);
+
+    // Obsidian base matching uploaded Pi logo
+    vec3 col = vec3(0.012, 0.012, 0.028);
+
+    vec4 pcbMain = pcbLayer(fragPx, 64.0, 0.026);
+    vec4 pcbSub  = pcbLayer(fragPx + vec2(32.0, 32.0), 32.0, 0.018);
+
+    // Subtle tetromino block inlay grid (homage to Pi logo mosaic)
+    vec2 blockId = floor(fragPx / 32.0);
+    vec2 blockUv = fract(fragPx / 32.0);
+    float blockHash = hash21(blockId + 3.14);
+    float blockPad = step(0.12, blockUv.x) * step(blockUv.x, 0.88)
+                   * step(0.12, blockUv.y) * step(blockUv.y, 0.88);
+    float tetrominoMask = blockPad * smoothstep(0.62, 0.96, blockHash);
+
+    float timeAnim = uReducedMotion > 0.5 ? 0.0 : uTime;
+    float colorIdx = aspectUv.x * 0.72 + aspectUv.y * 0.48 + pcbMain.w * 0.25 + timeAnim * 0.055;
+    vec3 neonColor = piPalette(colorIdx);
+    vec3 subColor  = piPalette(colorIdx + 0.36);
+
+    // Flowing animated energy packets
+    float speedMain = 0.55 + pcbMain.w * 0.45;
+    float dirMain   = pcbMain.w > 0.5 ? 1.0 : -1.0;
+    float packet1   = fract(pcbMain.z * 0.75 + pcbMain.w * 3.1 - timeAnim * speedMain * dirMain);
+    float pulseMain = smoothstep(0.66, 0.96, packet1) * smoothstep(1.0, 0.94, packet1);
+
+    float packet2   = fract(pcbSub.z * 0.9 + pcbSub.w * 4.7 + timeAnim * 0.85);
+    float pulseSub  = smoothstep(0.76, 0.97, packet2) * smoothstep(1.0, 0.95, packet2);
+
+    // Cursor X-Ray reveal spotlight
+    float distMouse = length(fragPx - uMouse);
+    float cursorMask = (1.0 - smoothstep(32.0, 290.0, distMouse)) * uMouseActive;
+    float cursorCore = (1.0 - smoothstep(0.0, 118.0, distMouse)) * uMouseActive;
+
+    // Subtle idle scanner sweep (great for touch/mobile discovery)
+    float sweepPos = fract(uTime * 0.085) * 1.6 - 0.3;
+    float sweepCoord = (fragPx.x / max(uResolution.x, 1.0)) * 0.75 + (fragPx.y / max(uResolution.y, 1.0)) * 0.25;
+    float idleSweep = (1.0 - smoothstep(0.0, 0.14, abs(sweepCoord - sweepPos))) * uIdleScan * (1.0 - uReducedMotion);
+
+    // Multi-pulse click shockwave ring buffer (up to 4 simultaneous waves)
+    float maxDiag = length(uResolution) * 1.05;
+    float shockReveal = 0.0;
+    vec3 shockRingCol = vec3(0.0);
+
+    for (int i = 0; i < 4; i++) {
+      vec4 p = uPulses[i];
+      if (p.w > 0.5) {
+        float age = p.z;
+        float duration = 1.45;
+        if (age >= 0.0 && age < duration) {
+          float progress = age / duration;
+          float waveRadius = pow(progress, 0.78) * maxDiag;
+          float d = length(fragPx - p.xy);
+
+          float ringWidth = mix(46.0, 92.0, progress);
+          float ring = 1.0 - smoothstep(0.0, ringWidth, abs(d - waveRadius));
+          float ringFade = 1.0 - smoothstep(0.55, 1.0, progress);
+
+          float insideWave = 1.0 - smoothstep(waveRadius - 18.0, waveRadius + 10.0, d);
+          float trailDecay = exp(-max(waveRadius - d, 0.0) / 520.0) * (1.0 - smoothstep(0.25, 1.0, progress));
+          float wake = insideWave * trailDecay * 1.25;
+
+          shockReveal = max(shockReveal, clamp(wake + ring * ringFade * 1.45, 0.0, 1.65));
+
+          vec3 rColor = piPalette(progress * 0.9 + float(i) * 0.2 + aspectUv.x * 0.35);
+          shockRingCol += rColor * ring * ringFade * 0.48;
+        }
+      }
+    }
+
+    float baseReveal = 0.048;
+    float reveal = clamp(baseReveal + cursorMask * 0.98 + idleSweep * 0.32 + shockReveal, 0.0, 1.55);
+
+    float mainTrace = pcbMain.x;
+    float mainVia   = pcbMain.y;
+    float subTrace  = pcbSub.x * 0.55;
+    float subVia    = pcbSub.y * 0.45;
+
+    vec3 circuitCol = vec3(0.0);
+    circuitCol += neonColor * mainTrace * (0.36 * reveal);
+    circuitCol += neonColor * mainVia   * (0.74 * reveal);
+    circuitCol += subColor  * subTrace  * (0.20 * reveal);
+    circuitCol += subColor  * subVia    * (0.38 * reveal);
+
+    // Bright flowing energy pulses
+    circuitCol += mix(neonColor, vec3(1.0), 0.72) * mainTrace * pulseMain * (1.55 * reveal + 0.09);
+    circuitCol += mix(subColor, vec3(1.0), 0.55)  * subTrace  * pulseSub  * (1.00 * reveal + 0.04);
+
+    // Tetromino block shimmer under cursor / pulse
+    circuitCol += neonColor * tetrominoMask * (cursorCore * 0.16 + shockReveal * 0.09);
+    circuitCol += neonColor * cursorCore * 0.065;
+
+    // Leading shockwave flare across open board surface
+    circuitCol += shockRingCol * (0.28 + mainTrace * 0.98 + mainVia * 0.78);
+
+    // Subtle ambient nebula matching uploaded Pi logo edges
+    float ambPink  = exp(-length(vUv - vec2(0.12, 0.92)) * 2.4) * 0.07;
+    float ambCyan  = exp(-length(vUv - vec2(0.88, 0.86)) * 2.2) * 0.07;
+    float ambGreen = exp(-length(vUv - vec2(0.50, 0.08)) * 2.3) * 0.045;
+    col += vec3(1.0, 0.12, 0.43) * ambPink;
+    col += vec3(0.0, 0.66, 1.0) * ambCyan;
+    col += vec3(0.0, 0.91, 0.33) * ambGreen;
+
+    col += circuitCol;
+
+    vec2 vc = vUv - 0.5;
+    float vig = 1.0 - smoothstep(0.44, 0.96, length(vc) * 1.15);
+    col *= mix(0.68, 1.0, vig);
+
+    gl_FragColor = vec4(col, 1.0);
+  }
+`;
+
+async function bootCircuit() {
   const canvas = document.createElement("canvas");
+  canvas.id = "circuit-bg";
   canvas.className = "circuit-trails";
   canvas.setAttribute("aria-hidden", "true");
   document.body.prepend(canvas);
 
-  const context = canvas.getContext("2d");
-  if (!context) console.error("Circuit trails are unavailable because canvas could not be initialized.");
+  let THREE;
+  let gsap = null;
+  try {
+    THREE = await import("https://esm.sh/three@0.171.0");
+  } catch (error) {
+    console.warn("Three.js CDN could not load; circuit shader disabled.", error);
+    return;
+  }
 
-  const board = document.createElementNS(svgNamespace, "svg");
-  board.classList.add("circuit-board-reveal");
-  board.setAttribute("aria-hidden", "true");
-  board.setAttribute("preserveAspectRatio", "none");
-  board.style.clipPath = "inset(50% 50% 50% 50%)";
-  document.body.append(board);
+  try {
+    const gsapMod = await import("https://esm.sh/gsap@3.12.7");
+    gsap = gsapMod.gsap || gsapMod.default || null;
+  } catch {
+    gsap = null;
+  }
 
-  const motionLibrary = import("https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm")
-    .then(({ animate, stagger }) => ({ animate, stagger }))
-    .catch((error) => {
-      console.error("Circuit board motion library could not be loaded.", error);
-      return null;
+  let width = window.innerWidth;
+  let height = window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  const pointerTarget = { x: width * 0.5, y: height * 0.5 };
+  const pointerSmooth = { x: width * 0.5, y: height * 0.5 };
+  const pointerActive = { value: 0 };
+  let activeTarget = 0;
+
+  const pulses = Array.from({ length: MAX_PULSES }, () => ({
+    x: 0,
+    y: 0,
+    age: 99,
+    active: 0
+  }));
+  let nextPulse = 0;
+
+  const uniforms = {
+    uResolution: { value: new THREE.Vector2(width * dpr, height * dpr) },
+    uTime: { value: 0 },
+    uMouse: { value: new THREE.Vector2(pointerSmooth.x * dpr, (height - pointerSmooth.y) * dpr) },
+    uMouseActive: { value: 0 },
+    uReducedMotion: { value: motionPreference.matches ? 1.0 : 0.0 },
+    uIdleScan: { value: coarsePointer.matches ? 1.0 : 0.65 },
+    uPulses: { value: pulses.map((p) => new THREE.Vector4(p.x, p.y, p.age, p.active)) }
+  };
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: false,
+      alpha: false,
+      powerPreference: "high-performance"
     });
+  } catch (error) {
+    console.warn("WebGL unavailable for circuit background.", error);
+    return;
+  }
 
-  const trails = [];
-  const trailLifetime = 2300;
-  const maxTrails = 30;
-  const colors = ["#00d000", "#0080d0", "#f07000", "#f0e000"];
-  let width = 0;
-  let height = 0;
-  let pixelRatio = 1;
-  let animationFrame = 0;
-  let lastPoint = null;
-  let drawPaths = [];
-  let energyPaths = [];
-  let components = [];
-  let activeAnimations = [];
-  let exitTimer = 0;
-  let revealSequence = 0;
+  renderer.setPixelRatio(dpr);
+  renderer.setSize(width, height, false);
 
-  function resizeCanvas() {
-    pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const geometry = new THREE.PlaneGeometry(2, 2);
+  const material = new THREE.ShaderMaterial({
+    vertexShader: VERTEX_SHADER,
+    fragmentShader: FRAGMENT_SHADER,
+    uniforms,
+    depthWrite: false,
+    depthTest: false
+  });
+  scene.add(new THREE.Mesh(geometry, material));
+
+  const quickX = gsap ? gsap.quickTo(pointerSmooth, "x", { duration: 0.28, ease: "power3.out" }) : null;
+  const quickY = gsap ? gsap.quickTo(pointerSmooth, "y", { duration: 0.28, ease: "power3.out" }) : null;
+
+  function triggerPulse(clientX, clientY) {
+    if (motionPreference.matches || document.hidden) return;
+    const slot = pulses[nextPulse];
+    slot.x = clientX * dpr;
+    slot.y = (height - clientY) * dpr;
+    slot.age = 0;
+    slot.active = 1;
+    nextPulse = (nextPulse + 1) % MAX_PULSES;
+  }
+
+  function onResize() {
     width = window.innerWidth;
     height = window.innerHeight;
-    canvas.width = Math.round(width * pixelRatio);
-    canvas.height = Math.round(height * pixelRatio);
-    context?.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    trails.length = 0;
-    lastPoint = null;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(width, height, false);
+    uniforms.uResolution.value.set(width * dpr, height * dpr);
   }
 
-  function makeSvgElement(name, attributes = {}) {
-    const element = document.createElementNS(svgNamespace, name);
-    for (const [attribute, value] of Object.entries(attributes)) {
-      element.setAttribute(attribute, value);
+  function onPointerMove(event) {
+    pointerTarget.x = event.clientX;
+    pointerTarget.y = event.clientY;
+    if (quickX && quickY) {
+      quickX(event.clientX);
+      quickY(event.clientY);
     }
-    return element;
-  }
-
-  function pathData(points) {
-    return points.map(([x, y], index) => `${index ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
-  }
-
-  function addTrace(points, color) {
-    const data = pathData(points);
-    const glow = makeSvgElement("path", {
-      d: data,
-      fill: "none",
-      stroke: color,
-      "stroke-opacity": "0.08",
-      "stroke-width": "8",
-      "stroke-linecap": "square",
-      "vector-effect": "non-scaling-stroke"
-    });
-    const trace = makeSvgElement("path", {
-      d: data,
-      fill: "none",
-      stroke: color,
-      "stroke-opacity": "0.62",
-      "stroke-width": "1.3",
-      "stroke-linecap": "square",
-      "stroke-linejoin": "round",
-      "vector-effect": "non-scaling-stroke"
-    });
-    const energy = makeSvgElement("path", {
-      d: data,
-      fill: "none",
-      stroke: "#c4ffc0",
-      "stroke-opacity": "0.9",
-      "stroke-width": "1.2",
-      "stroke-dasharray": "2 38",
-      "vector-effect": "non-scaling-stroke"
-    });
-    drawPaths.push(glow, trace);
-    energyPaths.push(energy);
-    board.append(glow, trace, energy);
-  }
-
-  function addComponent(x, y, color) {
-    const group = makeSvgElement("g", { opacity: "0" });
-    group.append(
-      makeSvgElement("rect", {
-        x: x - 22,
-        y: y - 14,
-        width: 44,
-        height: 28,
-        rx: 2,
-        fill: "#030704",
-        "fill-opacity": "0.82",
-        stroke: color,
-        "stroke-width": "1.3"
-      }),
-      makeSvgElement("rect", {
-        x: x - 8,
-        y: y - 5,
-        width: 16,
-        height: 10,
-        rx: 1,
-        fill: "none",
-        stroke: color,
-        "stroke-width": "1"
-      })
-    );
-
-    for (const pin of [-8, 0, 8]) {
-      group.append(
-        makeSvgElement("path", {
-          d: `M${x - 22} ${y + pin}h-7 M${x + 22} ${y + pin}h7`,
-          fill: "none",
-          stroke: color,
-          "stroke-width": "1.2"
-        })
-      );
+    activeTarget = 1;
+    if (gsap) {
+      gsap.to(pointerActive, { value: 1, duration: 0.35, ease: "power2.out", overwrite: true });
     }
-
-    components.push(group);
-    board.append(group);
+    uniforms.uIdleScan.value = 0.25;
   }
 
-  function buildBoard() {
-    cancelBoardReveal();
-    board.replaceChildren();
-    board.setAttribute("viewBox", `0 0 ${width} ${height}`);
-    drawPaths = [];
-    energyPaths = [];
-    components = [];
-
-    const rowOffsets = [0.018, -0.02, 0.022, -0.018];
-    const rows = [0.18, 0.4, 0.62, 0.84];
-    rows.forEach((fraction, index) => {
-      const y = height * fraction;
-      const jog = height * rowOffsets[index];
-      addTrace([
-        [0, y],
-        [width * 0.16, y],
-        [width * 0.16, y + jog],
-        [width * 0.39, y + jog],
-        [width * 0.39, y],
-        [width * 0.64, y],
-        [width * 0.64, y - jog],
-        [width * 0.84, y - jog],
-        [width * 0.84, y],
-        [width, y]
-      ], colors[index % colors.length]);
-    });
-
-    const columns = [0.18, 0.39, 0.61, 0.82];
-    columns.forEach((fraction, index) => {
-      const x = width * fraction;
-      const jog = width * (index % 2 ? -0.014 : 0.014);
-      addTrace([
-        [x, 0],
-        [x, height * 0.18],
-        [x + jog, height * 0.18],
-        [x + jog, height * 0.42],
-        [x, height * 0.42],
-        [x, height * 0.66],
-        [x - jog, height * 0.66],
-        [x - jog, height * 0.82],
-        [x, height * 0.82],
-        [x, height]
-      ], colors[(index + 1) % colors.length]);
-    });
-
-    for (let index = 0; index < 4; index++) {
-      const x = width * (0.12 + index * 0.23);
-      const y = height * (0.26 + (index % 2) * 0.34);
-      const direction = index % 2 ? 1 : -1;
-      addTrace([
-        [x, y],
-        [x, y + direction * height * 0.08],
-        [Math.min(width, x + width * 0.06), y + direction * height * 0.08]
-      ], colors[(index + 2) % colors.length]);
+  function onPointerLeave() {
+    activeTarget = 0;
+    if (gsap) {
+      gsap.to(pointerActive, { value: 0, duration: 0.9, ease: "power2.out", overwrite: true });
     }
-
-    [
-      [0.22, 0.23],
-      [0.72, 0.25],
-      [0.39, 0.73],
-      [0.82, 0.77]
-    ].forEach(([x, y], index) => {
-      addComponent(width * x, height * y, colors[index % colors.length]);
-    });
+    uniforms.uIdleScan.value = 0.65;
   }
 
-  function drawTrail(trail, now) {
-    const opacity = Math.max(0, 1 - (now - trail.createdAt) / trailLifetime);
-    for (const route of trail.routes) {
-      context.beginPath();
-      context.moveTo(route.points[0][0], route.points[0][1]);
-      for (let index = 1; index < route.points.length; index++) {
-        context.lineTo(route.points[index][0], route.points[index][1]);
-      }
-      context.strokeStyle = route.color.replace("ALPHA", (opacity * route.opacity).toFixed(3));
-      context.lineWidth = 1.8;
-      context.lineJoin = "round";
-      context.lineCap = "round";
-      context.shadowColor = route.color.replace("ALPHA", (opacity * 0.8).toFixed(3));
-      context.shadowBlur = 8 * opacity;
-      context.stroke();
-      context.setLineDash([2, 15]);
-      context.lineDashOffset = -now * 0.035;
-      context.strokeStyle = `rgba(190, 255, 190, ${opacity * route.opacity})`;
-      context.lineWidth = 1.2;
-      context.stroke();
-      context.setLineDash([]);
-      context.shadowBlur = 0;
-    }
+  function onPointerDown(event) {
+    triggerPulse(event.clientX, event.clientY);
   }
 
-  function render(now) {
-    animationFrame = 0;
-    if (!context) return;
-    context.clearRect(0, 0, width, height);
-
-    for (let index = trails.length - 1; index >= 0; index--) {
-      const trail = trails[index];
-      if (now - trail.createdAt >= trailLifetime) {
-        trails.splice(index, 1);
-      } else {
-        drawTrail(trail, now);
-      }
-    }
-    if (trails.length) animationFrame = window.requestAnimationFrame(render);
-  }
-
-  function requestRender() {
-    if (context && !animationFrame) animationFrame = window.requestAnimationFrame(render);
-  }
-
-  function stopBoardAnimations() {
-    window.clearTimeout(exitTimer);
-    exitTimer = 0;
-    for (const animation of activeAnimations) animation.stop();
-    activeAnimations = [];
-  }
-
-  function cancelBoardReveal() {
-    revealSequence++;
-    stopBoardAnimations();
-    board.style.opacity = "0";
-    board.style.clipPath = "inset(50% 50% 50% 50%)";
-  }
-
-  function startExit(sequence, motion, collapsedClip) {
-    if (sequence !== revealSequence) return;
-    stopBoardAnimations();
-
-    const retract = motion.animate(drawPaths, {
-      pathLength: [1, 0]
-    }, {
-      duration: 0.72,
-      delay: motion.stagger(0.012),
-      ease: [0.7, 0, 0.84, 0]
-    });
-    const fade = motion.animate(energyPaths, {
-      opacity: [0.9, 0]
-    }, {
-      duration: 0.45,
-      ease: "easeIn"
-    });
-    const shrink = motion.animate(board, {
-      clipPath: ["inset(0% 0% 0% 0%)", collapsedClip],
-      opacity: [1, 0]
-    }, {
-      duration: 0.82,
-      ease: [0.7, 0, 0.84, 0],
-      onComplete: () => {
-        if (sequence !== revealSequence) return;
-        board.style.clipPath = collapsedClip;
-      }
-    });
-    activeAnimations = [retract, fade, shrink];
-  }
-
-  function revealBoard(event) {
-    if (motionPreference.matches || document.hidden || event.detail === 0) return;
-    const sequence = ++revealSequence;
-    stopBoardAnimations();
-
-    const x = Math.min(Math.max(event.clientX, 0), width);
-    const y = Math.min(Math.max(event.clientY, 0), height);
-    const collapsedClip = `inset(${(y / height) * 100}% ${((width - x) / width) * 100}% ${((height - y) / height) * 100}% ${(x / width) * 100}%)`;
-    const fullClip = "inset(0% 0% 0% 0%)";
-    board.style.clipPath = collapsedClip;
-    board.style.opacity = "0";
-
-    motionLibrary.then((motion) => {
-      if (!motion || sequence !== revealSequence || motionPreference.matches || document.hidden) return;
-
-      const expand = motion.animate(board, {
-        clipPath: [collapsedClip, fullClip],
-        opacity: [0, 1]
-      }, {
-        duration: 1.3,
-        ease: [0.16, 1, 0.3, 1]
-      });
-      const draw = motion.animate(drawPaths, {
-        pathLength: [0, 1]
-      }, {
-        duration: 1.1,
-        delay: motion.stagger(0.018),
-        ease: [0.16, 1, 0.3, 1]
-      });
-      const showEnergy = motion.animate(energyPaths, {
-        opacity: [0, 0.9]
-      }, {
-        duration: 0.4,
-        delay: motion.stagger(0.025),
-        ease: "easeOut"
-      });
-      const showComponents = motion.animate(components, {
-        opacity: [0, 0.92]
-      }, {
-        duration: 0.42,
-        delay: motion.stagger(0.09),
-        ease: "easeOut"
-      });
-      const energyFlow = motion.animate(energyPaths, {
-        strokeDashoffset: [0, -47]
-      }, {
-        duration: 1.2,
-        ease: "linear",
-        repeat: Infinity
-      });
-
-      activeAnimations = [expand, draw, showEnergy, showComponents, energyFlow];
-      exitTimer = window.setTimeout(() => {
-        startExit(sequence, motion, collapsedClip);
-      }, 2100);
-    }).catch((error) => {
-      if (sequence === revealSequence) {
-        board.style.opacity = "0";
-        console.error("Circuit board reveal failed.", error);
-      }
-    });
-  }
-
-  function addTrail(event) {
-    if (motionPreference.matches || document.hidden || event.pointerType !== "mouse") return;
-    if (lastPoint && Math.hypot(event.clientX - lastPoint.x, event.clientY - lastPoint.y) < 22) return;
-
-    const direction = event.movementX < 0 ? -1 : 1;
-    const side = Math.random() < 0.5 ? -1 : 1;
-    const x = event.clientX;
-    const y = event.clientY;
-    const bendX = x + direction * 18;
-    const bendY = y + side * (34 + Math.random() * 42);
-    const length = 76 + Math.random() * 62;
-
-    trails.push({
-      createdAt: performance.now(),
-      routes: [
-        {
-          color: "rgba(0, 208, 0, ALPHA)",
-          opacity: 0.9,
-          points: [[x, y], [bendX, y], [bendX, bendY], [x + direction * length, bendY]]
-        },
-        {
-          color: "rgba(0, 128, 208, ALPHA)",
-          opacity: 0.68,
-          points: [[x + direction * 38, y], [x + direction * 38, y - side * 22], [x + direction * 76, y - side * 22]]
-        }
-      ]
-    });
-    if (trails.length > maxTrails) trails.shift();
-    lastPoint = { x, y };
-    requestRender();
-  }
-
-  resizeCanvas();
-  buildBoard();
-  window.addEventListener("resize", () => {
-    resizeCanvas();
-    buildBoard();
-  }, { passive: true });
-  window.addEventListener("pointermove", addTrail, { passive: true });
-  window.addEventListener("click", revealBoard, { passive: true });
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) return;
-    trails.length = 0;
-    lastPoint = null;
-    cancelBoardReveal();
-    if (animationFrame) window.cancelAnimationFrame(animationFrame);
-    animationFrame = 0;
-    context?.clearRect(0, 0, width, height);
-  });
+  window.addEventListener("resize", onResize, { passive: true });
+  window.addEventListener("pointermove", onPointerMove, { passive: true });
+  document.addEventListener("mouseleave", onPointerLeave);
+  window.addEventListener("pointerdown", onPointerDown, { passive: true });
   motionPreference.addEventListener("change", (event) => {
-    if (!event.matches) return;
-    trails.length = 0;
-    lastPoint = null;
-    cancelBoardReveal();
-    if (animationFrame) window.cancelAnimationFrame(animationFrame);
-    animationFrame = 0;
-    context?.clearRect(0, 0, width, height);
+    uniforms.uReducedMotion.value = event.matches ? 1.0 : 0.0;
   });
+
+  const clock = new THREE.Clock();
+  function render() {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (!document.hidden) {
+      uniforms.uTime.value += dt;
+
+      if (!gsap) {
+        pointerSmooth.x += (pointerTarget.x - pointerSmooth.x) * 0.14;
+        pointerSmooth.y += (pointerTarget.y - pointerSmooth.y) * 0.14;
+        pointerActive.value += (activeTarget - pointerActive.value) * 0.08;
+      }
+
+      uniforms.uMouse.value.set(pointerSmooth.x * dpr, (height - pointerSmooth.y) * dpr);
+      uniforms.uMouseActive.value = pointerActive.value;
+
+      for (let i = 0; i < MAX_PULSES; i++) {
+        const p = pulses[i];
+        if (p.active) {
+          p.age += dt;
+          if (p.age > 1.55) p.active = 0;
+        }
+        uniforms.uPulses.value[i].set(p.x, p.y, p.age, p.active);
+      }
+
+      renderer.render(scene, camera);
+    }
+    window.requestAnimationFrame(render);
+  }
+
+  window.requestAnimationFrame(render);
 }
+
+bootCircuit();

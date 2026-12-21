@@ -1,22 +1,28 @@
 :root {
   color-scheme: dark;
-  --background: #030704;
-  --surface: #07110a;
-  --surface-raised: #0b1b10;
-  --ink: #b7e5b3;
-  --muted: #82ca96;
-  --line: #17452a;
-  --logo-orange: #f07000;
-  --logo-green: #00d000;
-  --logo-yellow: #f0e000;
-  --logo-pink: #f00070;
-  --logo-blue: #0080d0;
-  --orange: #ff9736;
+  --background: #030307;
+  --surface: #0a0a14;
+  --surface-raised: #111122;
+  --card-bg: linear-gradient(155deg, #0d0d1a 0%, #07070f 100%);
+  --ink: #f2f2fa;
+  --muted: #b8b8d2;
+  --line: rgba(255, 255, 255, 0.14);
+  /* Exact 5 neon tetromino colors from uploaded Pi logo */
+  --logo-orange: #ff6b1a;
+  --logo-green: #00e855;
+  --logo-yellow: #ffe600;
+  --logo-pink: #ff1f6e;
+  --logo-blue: #00a8ff;
+  --orange: #ff6b1a;
   --green: var(--logo-green);
   --yellow: var(--logo-yellow);
-  --pink: #ff5c9d;
-  --blue: #37b2f3;
+  --pink: #ff1f6e;
+  --blue: #00a8ff;
   --danger: var(--pink);
+  --pi-rainbow: linear-gradient(90deg, #ff1f6e, #ff6b1a, #ffe600, #00e855, #00a8ff);
+  --font-display: "Chakra Petch", system-ui, sans-serif;
+  --font-body: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --measure: 72rem;
 }
 
@@ -36,30 +42,24 @@ body {
   overflow-x: hidden;
   background: var(--background);
   color: var(--ink);
-  font: 1rem/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 1rem/1.6 var(--font-body);
   text-rendering: optimizeLegibility;
 }
 
+/* Layer 0: Hidden WebGL Energy Circuit Board strictly BEHIND content & cards */
 .circuit-trails {
   position: fixed;
   z-index: 0;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.78;
+  display: block;
+  opacity: 1;
   pointer-events: none;
 }
 
 .circuit-board-reveal {
-  position: fixed;
-  z-index: 2;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  opacity: 0;
-  mix-blend-mode: screen;
+  display: none;
 }
 
 ::selection {
@@ -97,7 +97,7 @@ input {
 
 .site-shell {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: min(100% - 2.5rem, var(--measure));
   margin-inline: auto;
 }
@@ -119,12 +119,25 @@ input {
 }
 
 .site-header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
   padding-block: 1rem;
   border-bottom: 1px solid var(--line);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--pi-rainbow);
+  opacity: 0.75;
+  pointer-events: none;
 }
 
 .pwa-actions {
@@ -187,9 +200,9 @@ input {
 .brand img {
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid var(--logo-orange);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
   border-radius: 0.75rem;
-  box-shadow: 0 8px 18px -14px var(--pink);
+  box-shadow: 0 0 18px rgba(0, 168, 255, 0.35), 0 0 28px rgba(255, 31, 110, 0.22);
   object-fit: cover;
 }
 
@@ -199,8 +212,13 @@ input {
 }
 
 .brand strong {
-  font-size: 1.05rem;
-  letter-spacing: 0.03em;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  background: var(--pi-rainbow);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .brand small {
@@ -397,14 +415,32 @@ h1 {
 }
 
 .story {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
   gap: 1.15rem;
   margin: 0;
   padding: 1rem 1.05rem;
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
-  background: var(--surface);
+  border: 1.5px solid color-mix(in srgb, var(--row-accent, var(--line)) 42%, rgba(255, 255, 255, 0.14));
+  border-radius: 0.85rem;
+  background: var(--card-bg);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+
+.story::before,
+.project-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--row-accent, var(--blue)), transparent);
+  opacity: 0.9;
+  pointer-events: none;
 }
 
 .story--plain {
@@ -560,7 +596,7 @@ h1 {
 
 .primary-link {
   border-color: var(--green);
-  background: #0b2513;
+  background: #081e12;
   color: var(--green);
 }
 
@@ -575,6 +611,7 @@ h1 {
   padding: 0.55rem 0.75rem;
   border: 1px solid var(--line);
   border-radius: 0.55rem;
+  background: var(--surface);
   color: var(--muted);
   font-weight: 650;
   cursor: pointer;
@@ -657,6 +694,7 @@ h1 {
   padding: 1rem;
   border: 1px solid var(--line);
   border-radius: 0.6rem;
+  background: var(--surface);
   color: var(--muted);
 }
 
@@ -675,14 +713,19 @@ h1 {
 }
 
 .project-row {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(8.5rem, 12rem) minmax(0, 1fr);
   gap: clamp(1rem, 3vw, 1.7rem);
   margin: 0;
   padding: 1rem 1.05rem;
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
-  background: var(--surface);
+  border: 1.5px solid color-mix(in srgb, var(--row-accent, var(--line)) 42%, rgba(255, 255, 255, 0.14));
+  border-radius: 0.85rem;
+  background: var(--card-bg);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
 }
 
 .project-image {

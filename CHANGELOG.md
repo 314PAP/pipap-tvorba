@@ -2,6 +2,7 @@
 
 Změny rozcestníku a podkladů pro jeho správu.
 
+- 2026-12-21 — Grafický upgrade podle neonového tetromino loga π: WebGL PCB energetický obvod (Three.js GLSL shader + GSAP) s odkrýváním myší a shockwave pulzy při kliknutí striktně za neprůhlednými kartami.
 - 2026-12-21 — Přidán changelog a pokyn pro jeho průběžnou údržbu.
 - 2026-12-21 — Přidána šablona pro Muse a automatická kontrola katalogu.
 - 2026-12-21 — Klikací efekt pavoučích paprsků nahrazen celoplošnou animovanou deskou plošných spojů.
