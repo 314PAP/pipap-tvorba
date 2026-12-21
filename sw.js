@@ -1,4 +1,4 @@
-const CACHE_NAME = "pipap-app-v11";
+const CACHE_NAME = "pipap-app-v12";
 const APP_SHELL = [
   "./index.html",
   "./sekce.html",

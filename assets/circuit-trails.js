@@ -25,9 +25,9 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform vec4 uPulses[4];
 
   float hash21(vec2 p) {
-    p = fract(p * vec2(234.34, 435.345));
-    p += dot(p, p + 34.23);
-    return fract(p.x * p.y);
+    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
   }
 
   float sdSegment(vec2 p, vec2 a, vec2 b) {
@@ -35,6 +35,11 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec2 ba = b - a;
     float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-5), 0.0, 1.0);
     return length(pa - ba * h);
+  }
+
+  float sdBox(vec2 p, vec2 b) {
+    vec2 d = abs(p) - b;
+    return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
   }
 
   // Exact 5 neon tetromino colors from the uploaded Pi logo
@@ -55,68 +60,120 @@ const FRAGMENT_SHADER = /* glsl */ `
   }
 
   float edgeBit(vec2 cell, vec2 dir, float threshold) {
-    // Shared edge key: E(cell) == W(cell + (1,0)), N(cell) == S(cell + (0,1))
+    // Canonical edge coordinate shared by adjacent cells
     vec2 key = cell * 2.0 + dir;
     return step(threshold, hash21(key));
   }
 
-  // Returns vec4(traceIntensity, viaRing, flowCoord, cellSeed)
-  vec4 pcbLayer(vec2 fragPx, float cellSize, float lineWidth, float edgeThreshold) {
-    vec2 g = fragPx / cellSize;
-    vec2 id = floor(g);
-    vec2 uv = fract(g) - 0.5;
-
-    float h = hash21(id);
+  // Evaluates traces, vias, and IC pads for a single cell (id) at local coords (uv)
+  void evalPcbCell(vec2 id, vec2 uv, float edgeThreshold, inout float dTrace, inout float dVia, inout float dChip, inout float dHole) {
+    float h = hash21(id + 11.7);
     float connE = edgeBit(id, vec2( 1.0,  0.0), edgeThreshold);
     float connW = edgeBit(id, vec2(-1.0,  0.0), edgeThreshold);
     float connN = edgeBit(id, vec2( 0.0,  1.0), edgeThreshold);
     float connS = edgeBit(id, vec2( 0.0, -1.0), edgeThreshold);
     float count = connE + connW + connN + connS;
 
-    float d = 10.0;
-    float via = 10.0;
-
     if (count < 0.5) {
-      // Isolated pad on select empty cells
-      if (hash21(id + 7.13) > 0.78) {
-        via = min(via, abs(length(uv) - 0.08));
+      // Occasional isolated solder pad or micro-via
+      if (h > 0.72) {
+        float r = length(uv);
+        dVia = min(dVia, abs(r - 0.065));
+        dHole = min(dHole, r - 0.04);
       }
     } else if (count < 1.5) {
-      // Dead-end trace terminated cleanly in a via ring
+      // Single trace ending cleanly in a solder pad
       vec2 dir = vec2(connE - connW, connN - connS);
-      d = min(d, sdSegment(uv, dir * 0.5, dir * 0.105));
-      via = min(via, abs(length(uv) - 0.105));
+      dTrace = min(dTrace, sdSegment(uv, dir * 0.5, dir * 0.08));
+      float r = length(uv);
+      dVia = min(dVia, abs(r - 0.08));
+      dHole = min(dHole, r - 0.048);
     } else if (count < 2.5) {
       if (connE * connW > 0.5) {
-        d = min(d, sdSegment(uv, vec2(-0.5, 0.0), vec2(0.5, 0.0)));
+        dTrace = min(dTrace, sdSegment(uv, vec2(-0.5, 0.0), vec2(0.5, 0.0)));
+        if (h > 0.84) {
+          float r = length(uv);
+          dVia = min(dVia, abs(r - 0.065));
+          dHole = min(dHole, r - 0.036);
+        }
       } else if (connN * connS > 0.5) {
-        d = min(d, sdSegment(uv, vec2(0.0, -0.5), vec2(0.0, 0.5)));
+        dTrace = min(dTrace, sdSegment(uv, vec2(0.0, -0.5), vec2(0.0, 0.5)));
+        if (h > 0.84) {
+          float r = length(uv);
+          dVia = min(dVia, abs(r - 0.065));
+          dHole = min(dHole, r - 0.036);
+        }
       } else {
-        // 45-degree chamfered corner connecting two adjacent edges
+        // Clean 45-degree chamfered PCB bend
         vec2 pA = vec2(connE - connW, 0.0);
         vec2 pB = vec2(0.0, connN - connS);
-        vec2 c1 = pA * 0.22;
-        vec2 c2 = pB * 0.22;
-        d = min(d, sdSegment(uv, pA * 0.5, c1));
-        d = min(d, sdSegment(uv, c1, c2));
-        d = min(d, sdSegment(uv, c2, pB * 0.5));
+        vec2 c1 = pA * 0.24;
+        vec2 c2 = pB * 0.24;
+        dTrace = min(dTrace, sdSegment(uv, pA * 0.5, c1));
+        dTrace = min(dTrace, sdSegment(uv, c1, c2));
+        dTrace = min(dTrace, sdSegment(uv, c2, pB * 0.5));
       }
+    } else if (count < 3.5) {
+      // T-junction: straight bus + 45-degree or perpendicular branch with compact via
+      if (connE > 0.5) dTrace = min(dTrace, sdSegment(uv, vec2(0.5, 0.0), vec2(0.075, 0.0)));
+      if (connW > 0.5) dTrace = min(dTrace, sdSegment(uv, vec2(-0.5, 0.0), vec2(-0.075, 0.0)));
+      if (connN > 0.5) dTrace = min(dTrace, sdSegment(uv, vec2(0.0, 0.5), vec2(0.0, 0.075)));
+      if (connS > 0.5) dTrace = min(dTrace, sdSegment(uv, vec2(0.0, -0.5), vec2(0.0, -0.075)));
+      float r = length(uv);
+      dVia = min(dVia, abs(r - 0.075));
+      dHole = min(dHole, r - 0.042);
     } else {
-      // T-junction or 4-way intersection meeting at a central via hub
-      if (connE > 0.5) d = min(d, sdSegment(uv, vec2(0.5, 0.0), vec2(0.115, 0.0)));
-      if (connW > 0.5) d = min(d, sdSegment(uv, vec2(-0.5, 0.0), vec2(-0.115, 0.0)));
-      if (connN > 0.5) d = min(d, sdSegment(uv, vec2(0.0, 0.5), vec2(0.0, 0.115)));
-      if (connS > 0.5) d = min(d, sdSegment(uv, vec2(0.0, -0.5), vec2(0.0, -0.115)));
-      via = min(via, abs(length(uv) - 0.115));
+      // 4-way hub: either an IC chip package or a precision via hub
+      if (h > 0.45) {
+        if (connE > 0.5) dTrace = min(dTrace, sdSegment(uv, vec2(0.5, 0.0), vec2(0.16, 0.0)));
+        if (connW > 0.5) dTrace = min(dTrace, sdSegment(uv, vec2(-0.5, 0.0), vec2(-0.16, 0.0)));
+        if (connN > 0.5) dTrace = min(dTrace, sdSegment(uv, vec2(0.0, 0.5), vec2(0.0, 0.16)));
+        if (connS > 0.5) dTrace = min(dTrace, sdSegment(uv, vec2(0.0, -0.5), vec2(0.0, -0.16)));
+        float box = sdBox(uv, vec2(0.16));
+        dChip = min(dChip, abs(box));
+        dHole = min(dHole, box - 0.01);
+        // Pin-1 orientation dot
+        dVia = min(dVia, length(uv - vec2(-0.09, 0.09)) - 0.018);
+      } else {
+        dTrace = min(dTrace, sdSegment(uv, vec2(-0.5, 0.0), vec2(-0.08, 0.0)));
+        dTrace = min(dTrace, sdSegment(uv, vec2(0.08, 0.0), vec2(0.5, 0.0)));
+        dTrace = min(dTrace, sdSegment(uv, vec2(0.0, -0.5), vec2(0.0, -0.08)));
+        dTrace = min(dTrace, sdSegment(uv, vec2(0.0, 0.08), vec2(0.0, 0.5)));
+        float r = length(uv);
+        dVia = min(dVia, abs(r - 0.08));
+        dHole = min(dHole, r - 0.045);
+      }
+    }
+  }
+
+  // Seamless 3x3 neighborhood PCB layer: vec4(trace, via+chip, flow, drillMask)
+  vec4 pcbLayer(vec2 fragPx, float cellSize, float lineWidth, float edgeThreshold) {
+    vec2 g = fragPx / cellSize;
+    vec2 id = floor(g);
+    vec2 uv = fract(g) - 0.5;
+
+    float dTrace = 10.0;
+    float dVia   = 10.0;
+    float dChip  = 10.0;
+    float dHole  = 10.0;
+
+    for (int oy = -1; oy <= 1; oy++) {
+      for (int ox = -1; ox <= 1; ox++) {
+        vec2 offset = vec2(float(ox), float(oy));
+        evalPcbCell(id + offset, uv - offset, edgeThreshold, dTrace, dVia, dChip, dHole);
+      }
     }
 
-    float traceSharp = 1.0 - smoothstep(lineWidth, lineWidth + 0.028, d);
-    float traceGlow  = 1.0 - smoothstep(lineWidth, lineWidth + 0.16, d);
-    float viaSharp   = 1.0 - smoothstep(0.018, 0.045, via);
+    float traceSharp = 1.0 - smoothstep(lineWidth, lineWidth + 0.018, dTrace);
+    float traceGlow  = 1.0 - smoothstep(lineWidth, lineWidth + 0.085, dTrace);
+    float viaSharp   = 1.0 - smoothstep(0.014, 0.032, dVia);
+    float chipSharp  = 1.0 - smoothstep(0.012, 0.028, dChip);
 
-    float trace = clamp(traceSharp + traceGlow * 0.48, 0.0, 1.45);
-    float flow = (g.x + g.y) * 0.35;
-    return vec4(trace, viaSharp, flow, h);
+    float trace = clamp(traceSharp + traceGlow * 0.34, 0.0, 1.35);
+    float pads  = clamp(viaSharp + chipSharp * 0.9, 0.0, 1.25);
+    float drill = 1.0 - smoothstep(-0.008, 0.008, dHole);
+    float flow  = (g.x + g.y) * 0.32;
+    return vec4(trace, pads, flow, drill);
   }
 
   void main() {
@@ -126,16 +183,12 @@ const FRAGMENT_SHADER = /* glsl */ `
     // Obsidian base matching uploaded Pi logo
     vec3 col = vec3(0.012, 0.012, 0.028);
 
-    vec4 pcbMain = pcbLayer(fragPx, 64.0, 0.026, 0.42);
-    vec4 pcbSub  = pcbLayer(fragPx + vec2(32.0, 32.0), 32.0, 0.018, 0.58);
+    vec4 pcbMain = pcbLayer(fragPx, 72.0, 0.021, 0.44);
+    vec4 pcbSub  = pcbLayer(fragPx + vec2(18.0, 18.0), 36.0, 0.015, 0.54);
 
-    // Subtle tetromino block inlay grid (homage to Pi logo mosaic)
-    vec2 blockId = floor(fragPx / 32.0);
-    vec2 blockUv = fract(fragPx / 32.0);
-    float blockHash = hash21(blockId + 3.14);
-    float blockPad = step(0.12, blockUv.x) * step(blockUv.x, 0.88)
-                   * step(0.12, blockUv.y) * step(blockUv.y, 0.88);
-    float tetrominoMask = blockPad * smoothstep(0.62, 0.96, blockHash);
+    // Subtle PCB fiberglass solder-mask weave
+    float weave = (sin(fragPx.x * 0.35) * sin(fragPx.y * 0.35)) * 0.5 + 0.5;
+    col += vec3(0.003, 0.008, 0.012) * weave;
 
     float timeAnim = uReducedMotion > 0.5 ? 0.0 : uTime;
     float colorIdx = aspectUv.x * 0.72 + aspectUv.y * 0.48 + timeAnim * 0.055;
@@ -143,10 +196,10 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec3 subColor  = piPalette(colorIdx + 0.36);
 
     // Flowing animated energy packets (continuous across cell boundaries)
-    float packet1   = fract(pcbMain.z - timeAnim * 0.45);
-    float pulseMain = smoothstep(0.66, 0.96, packet1) * smoothstep(1.0, 0.94, packet1);
+    float packet1   = fract(pcbMain.z - timeAnim * 0.42);
+    float pulseMain = smoothstep(0.68, 0.96, packet1) * smoothstep(1.0, 0.94, packet1);
 
-    float packet2   = fract((fragPx.x - fragPx.y) / 96.0 + timeAnim * 0.55);
+    float packet2   = fract((fragPx.x - fragPx.y) / 110.0 + timeAnim * 0.48);
     float pulseSub  = smoothstep(0.76, 0.97, packet2) * smoothstep(1.0, 0.95, packet2);
 
     // Cursor X-Ray reveal spotlight
@@ -195,22 +248,24 @@ const FRAGMENT_SHADER = /* glsl */ `
 
     float mainTrace = pcbMain.x;
     float mainVia   = pcbMain.y;
-    float subTrace  = pcbSub.x * 0.55;
-    float subVia    = pcbSub.y * 0.45;
+    float mainDrill = pcbMain.w;
+    float subTrace  = pcbSub.x * 0.34;
+    float subVia    = pcbSub.y * 0.28;
 
     vec3 circuitCol = vec3(0.0);
-    circuitCol += neonColor * mainTrace * (0.36 * reveal);
-    circuitCol += neonColor * mainVia   * (0.74 * reveal);
-    circuitCol += subColor  * subTrace  * (0.20 * reveal);
-    circuitCol += subColor  * subVia    * (0.38 * reveal);
+    circuitCol += subColor  * subTrace  * (0.18 * reveal);
+    circuitCol += subColor  * subVia    * (0.28 * reveal);
+    // Darken inner layer inside main IC packages & via drill holes
+    circuitCol *= (1.0 - mainDrill * 0.85);
+    circuitCol += neonColor * mainTrace * (0.42 * reveal);
+    circuitCol += neonColor * mainVia   * (0.78 * reveal);
 
     // Bright flowing energy pulses (pure neon without white washout)
-    circuitCol += mix(neonColor, piPalette(colorIdx + 0.14), 0.38) * 1.45 * mainTrace * pulseMain * (1.55 * reveal + 0.09);
-    circuitCol += mix(subColor, piPalette(colorIdx + 0.52), 0.38) * 1.30 * subTrace  * pulseSub  * (1.00 * reveal + 0.04);
+    circuitCol += mix(neonColor, piPalette(colorIdx + 0.14), 0.38) * 1.45 * mainTrace * pulseMain * (1.45 * reveal + 0.08);
+    circuitCol += mix(subColor, piPalette(colorIdx + 0.52), 0.38) * 1.10 * subTrace  * pulseSub  * (0.55 * reveal + 0.02);
 
-    // Tetromino block shimmer under cursor / pulse
-    circuitCol += neonColor * tetrominoMask * (cursorCore * 0.16 + shockReveal * 0.09);
-    circuitCol += neonColor * cursorCore * 0.065;
+    // Subtle cursor core glow
+    circuitCol += neonColor * cursorCore * 0.05;
 
     // Leading shockwave flare across open board surface
     circuitCol += shockRingCol * (0.28 + mainTrace * 0.98 + mainVia * 0.78);
