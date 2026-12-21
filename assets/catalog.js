@@ -137,7 +137,6 @@ export const items = [
   {
     id: "ai-dice-challenge",
     category: "games",
-    date: "",
     title: "AI kostková výzva",
     description: "Interaktivní kostková hra s AI osobnostmi a chatem. Troufneš si na ně?",
     image: "assets/games/ai-dice.svg",

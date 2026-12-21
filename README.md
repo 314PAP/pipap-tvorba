@@ -1,6 +1,6 @@
 # Pipap — nástroje srdcem i kódem
 
-Přehledný rozcestník Pipap: úvodní stránka obsahuje kompaktní feed 23 vybraných příspěvků z Facebooku. Hry, aplikace, nástroje a návody mají vlastní sekce.
+Přehledný rozcestník Pipap: úvodní stránka obsahuje kompaktní feed vybraných příspěvků z Facebooku. Hry, aplikace, nástroje a návody mají vlastní sekce.
 
 ▶️ **Otevřít:** https://314pap.github.io/pipap-tvorba/
 
@@ -11,6 +11,7 @@ Přehledný rozcestník Pipap: úvodní stránka obsahuje kompaktní feed 23 vyb
 - `navod.html?id=...` odděluje postup od kopírovatelného kódu.
 - `assets/catalog.js` obsahuje položky a odkazy, `assets/guides.js` návody a `assets/snippets/` zdrojové soubory.
 - Pro přípravu nových karet s Meta Muse použij [MUSE-PRISPEVKY.md](MUSE-PRISPEVKY.md).
+- Katalog zkontroluješ v Node.js 22+ příkazem `node tools/check-catalog.mjs`; seznam kategorií a ID zobrazí `node tools/check-catalog.mjs --list`.
 
 Hry a aplikace se otevírají přímo z karty. Další odkazy, zdrojové příspěvky i lajky jsou vidět rovnou; počty lajků se načítají, až když se karta přiblíží k obrazovce. Náhledy Facebookových příspěvků jsou uložené lokálně v `assets/news/`. Soukromý zdrojový kód není vystaven.
 

@@ -27,27 +27,33 @@ Obrázek ukládej lokálně do `assets/news/` a používej stabilní čtvercový
 ## Hotový pokyn pro Muse
 
 ```text
-Přečti MUSE-PRISPEVKY.md a podle dodaného příspěvku připrav jediný JavaScriptový objekt pro assets/catalog.js. Zachovej existující styl a vrať jen vyplněný objekt plus případné chybějící údaje. Nevymýšlej datum, popis, URL, obrázek ani stav nasazení; při nejasnosti se zeptej. Nesahej na jiné karty, Firebase, CSS ani konfiguraci nasazení. Nic nepublikuj na Facebooku a nic nepushuj.
+Přečti celý text dodaného Facebook příspěvku a MUSE-PRISPEVKY.md. Připrav jediný JavaScriptový objekt pro assets/catalog.js podle šablony níže, zachovej styl existujících karet a vrať objekt plus stručný seznam údajů, které chybí nebo je třeba ověřit. Nevymýšlej datum, popis, URL, obrázek ani stav nasazení; neznámé datum vynech místo prázdného řetězce. Zkontroluj jedinečnost ID příkazem `node tools/check-catalog.mjs --list`. Nesahej na jiné karty, Firebase, CSS ani konfiguraci nasazení. Nic nepublikuj na Facebooku a nic nepushuj.
 ```
 
 ## Karta v katalogu
 
-Přidej jeden objekt do pole `items` v `assets/catalog.js`. Karty se řadí automaticky podle data. Používej jedinečné malé ID s pomlčkami a jednu z kategorií `games`, `apps`, `tools`, `guides`, `heart`.
+Přidej jeden objekt do pole `items` v `assets/catalog.js`. Karty se řadí automaticky podle data. Používej jedinečné ID s pomlčkami a jednu z kategorií `games`, `apps`, `tools`, `guides`, `heart`. Příkaz `node tools/check-catalog.mjs --list` zobrazí aktuální seznam ID a kategorií.
 
 ```js
 {
-  id: "kratke-jedinecne-id",
-  category: "apps",
-  date: "YYYY-MM-DD",
-  title: "Název příspěvku",
+  id: "kratke-jedinecne-id", // Jedinečný slug; před návrhem ověř seznam příkazem --list.
+  category: "apps", // Jedna z kategorií games, apps, tools, guides, heart.
+  date: "YYYY-MM-DD", // Datum původního příspěvku; pokud není známé, celé pole vynech.
+  title: "Název příspěvku", // Skutečný název, bez domýšlení.
   description: "Jedna stručná česká věta podle skutečného příspěvku.",
-  post: "https://www.facebook.com/...",
-  image: "assets/news/fb-kratke-jedinecne-id.jpg",
-  likeId: "kratke-jedinecne-id"
+  post: "https://www.facebook.com/...", // Volitelné; vynech, pokud zdrojový příspěvek nemá ověřenou URL.
+  image: "assets/news/fb-kratke-jedinecne-id.jpg", // Volitelné; jen existující lokální náhled.
+  appUrl: "https://...", // Volitelné; jen ověřená veřejně dostupná aplikace nebo hra.
+  primaryLabel: "Vyzkoušet zdarma", // Volitelné; popisek odkazu appUrl.
+  links: [["Popisek odkazu", "https://..."]], // Volitelné; pouze ověřené odkazy.
+  guideId: "kratke-jedinecne-id", // Volitelné; pouze pokud návod se stejným ID existuje.
+  postSource: "profil", // Volitelné; pouze pro osobní profil, jinak vynech.
+  likeId: "kratke-jedinecne-id", // Volitelné; použij shodné s id, pokud má karta lajky.
+  privateCode: true // Volitelné; pouze pokud zdrojový kód není veřejný.
 }
 ```
 
-Vyplň jen pole, která mají ověřený obsah:
+Ponech jen pole, která mají ověřený obsah; zástupné hodnoty i jejich komentáře před předáním odstraň. Obrázek pojmenuj `assets/news/fb-<id>.jpg`; cílový formát je čtverec přibližně 600 × 600 px a velikost do 300 KiB. Ořez nesmí deformovat ani uříznout důležitý obsah; pokud vhodný obrázek není k dispozici, pole `image` vynech. Nevkládej do katalogu dočasnou adresu obrázku z Facebooku.
 
 - `postSource: "profil"` použij pouze pro příspěvek z osobního profilu.
 - `appUrl` a `primaryLabel` přidej až po ověření, že aplikace nebo hra funguje veřejně.
@@ -55,13 +61,13 @@ Vyplň jen pole, která mají ověřený obsah:
 - `guideId` použij pouze tehdy, když odpovídající návod existuje v `assets/guides.js`. Nové zdrojové soubory ulož do `assets/snippets/`.
 - `likeId` dej shodné s `id`, pokud má karta mít lajky.
 - `privateCode: true` použij, když zdrojový kód není veřejný; neveřejný kód do repozitáře nekopíruj.
+- `date` vždy znamená datum původního příspěvku. Pole `updated` katalog nepodporuje; připomenutí starší věci nesmí změnit datum původního příspěvku.
 
 **Pipap.cz zatím nepřidávej.** Stránky nejsou nasazené; záznam o nich v historickém seznamu se na webu nezobrazuje. Čekej na výslovné potvrzení, že jsou veřejně dostupné.
 
 ## Kontrola před předáním
 
-1. Zkontroluj, že ID je jedinečné a kategorie patří do povoleného seznamu.
-2. Ověř každý odkaz a existenci lokálního obrázku i souborů návodu.
-3. Uprav počet příspěvků v `README.md`, pokud se změnil.
-4. Spusť `git diff --check` a zkontroluj změny v prohlížeči na mobilu i počítači.
-5. Předej změny majiteli ke kontrole. Muse nesmí příspěvek sama publikovat ani pushnout.
+1. V Node.js 22+ ověř ID, kategorii i lokální obrázek příkazem `node tools/check-catalog.mjs`.
+2. Spusť regresní testy validátoru příkazem `node --test tools/check-catalog.test.mjs`.
+3. Ručně ověř, že každý odkaz vede na správný veřejný cíl a popis odpovídá celému příspěvku.
+4. Předej návrh majiteli ke kontrole. Muse nesmí příspěvek sama publikovat ani pushnout; katalog a kód upravuje Copilot.

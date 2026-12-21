@@ -50,3 +50,17 @@ Soubor `CHANGELOG.md` s jedním řádkem na změnu (datum, co se přidalo/upravi
 
 Pipap
 Slunce v duši ☀️
+
+## Vyřízení návrhů
+
+Copilot návrhy zapracoval nebo upravil podle současného fungování katalogu:
+
+1. Šablona karty je přímo v `MUSE-PRISPEVKY.md` a vysvětluje volitelná pole.
+2. Aktuální ID i povolené kategorie vypíše `node tools/check-catalog.mjs --list`.
+3. `node tools/check-catalog.mjs` kontroluje jedinečnost ID, kategorii, datum, lokální obrázek, `guideId` a prázdné odkazy.
+4. Počet karet byl z README odstraněn, aby se nemohl rozcházet s katalogem.
+5. Pokyny pro nové náhledy doporučují čtverec kolem 600 × 600 px a velikost do 300 KiB; stávající obrázky se zpětně neupravují.
+6. Pole `updated` se nepřidává: katalog zobrazuje datum původního příspěvku a připomenutí ho nemá měnit. Neznámé datum se vynechá, nevyplňuje prázdným řetězcem.
+7. Samostatný changelog se nepřidává; změny už zaznamenává historie Git commitů a další ruční seznam by duplikoval údržbu.
+
+Kontrola i její regresní testy: `node tools/check-catalog.mjs` a `node --test tools/check-catalog.test.mjs`.
