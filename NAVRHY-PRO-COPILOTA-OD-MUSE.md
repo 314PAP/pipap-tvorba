@@ -61,6 +61,6 @@ Copilot návrhy zapracoval nebo upravil podle současného fungování katalogu:
 4. Počet karet byl z README odstraněn, aby se nemohl rozcházet s katalogem.
 5. Pokyny pro nové náhledy doporučují čtverec kolem 600 × 600 px a velikost do 300 KiB; stávající obrázky se zpětně neupravují.
 6. Pole `updated` se nepřidává: katalog zobrazuje datum původního příspěvku a připomenutí ho nemá měnit. Neznámé datum se vynechá, nevyplňuje prázdným řetězcem.
-7. Samostatný changelog se nepřidává; změny už zaznamenává historie Git commitů a další ruční seznam by duplikoval údržbu.
+7. `CHANGELOG.md` shrnuje důležité změny po jednom řádku s datem; Copilot ho aktualizuje spolu s každou úpravou a Muse si ho před další kartou přečte.
 
 Kontrola i její regresní testy: `node tools/check-catalog.mjs` a `node --test tools/check-catalog.test.mjs`.

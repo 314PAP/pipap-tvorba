@@ -7,6 +7,7 @@ Tento návod připraví Muse na práci s rozcestníkem Pipap. Jeho úkolem je p�
 - `SEZNAM-PRISPEVKU-PRO-COPILOTA.md` obsahuje historický seznam a zdrojové odkazy.
 - Aktuální katalog je `assets/catalog.js`; na webu zobrazujeme jen ověřené a nasazené věci.
 - `assets/guides.js` a `assets/snippets/` použij jen tehdy, když příspěvek skutečně obsahuje návod a zdrojový kód.
+- `CHANGELOG.md` shrnuje nedávné změny; přečti ho před přípravou další karty, aby navazovala na aktuální stav.
 
 ## Co dodat Muse
 
@@ -70,4 +71,5 @@ Ponech jen pole, která mají ověřený obsah; zástupné hodnoty i jejich kome
 1. V Node.js 22+ ověř ID, kategorii i lokální obrázek příkazem `node tools/check-catalog.mjs`.
 2. Spusť regresní testy validátoru příkazem `node --test tools/check-catalog.test.mjs`.
 3. Ručně ověř, že každý odkaz vede na správný veřejný cíl a popis odpovídá celému příspěvku.
-4. Předej návrh majiteli ke kontrole. Muse nesmí příspěvek sama publikovat ani pushnout; katalog a kód upravuje Copilot.
+4. Copilot po zapracování změny doplní do `CHANGELOG.md` jeden řádek ve formátu `YYYY-MM-DD — Stručný popis změny`.
+5. Předej návrh majiteli ke kontrole. Muse nesmí příspěvek sama publikovat ani pushnout; katalog, changelog a kód upravuje Copilot.
