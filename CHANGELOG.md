@@ -2,6 +2,7 @@
 
 Změny rozcestníku a podkladů pro jeho správu.
 
+- 2026-12-21 — Navazující PCB spoje na sdílených hranách buněk bez bílého přesvícení, odstranění bílých/šedobílých popisků v CSS a Matrix efekt (scanlines, sweep a text scramble) pro záložky a tlačítka.
 - 2026-12-21 — Grafický upgrade podle neonového tetromino loga π: WebGL PCB energetický obvod (Three.js GLSL shader + GSAP) s odkrýváním myší a shockwave pulzy při kliknutí striktně za neprůhlednými kartami.
 - 2026-12-21 — Přidán changelog a pokyn pro jeho průběžnou údržbu.
 - 2026-12-21 — Přidána šablona pro Muse a automatická kontrola katalogu.

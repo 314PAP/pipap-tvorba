@@ -4,9 +4,9 @@
   --surface: #0a0a14;
   --surface-raised: #111122;
   --card-bg: linear-gradient(155deg, #0d0d1a 0%, #07070f 100%);
-  --ink: #f2f2fa;
-  --muted: #b8b8d2;
-  --line: rgba(255, 255, 255, 0.14);
+  --ink: #64f0d8;
+  --muted: #28b8a8;
+  --line: rgba(0, 168, 255, 0.24);
   /* Exact 5 neon tetromino colors from uploaded Pi logo */
   --logo-orange: #ff6b1a;
   --logo-green: #00e855;
@@ -200,7 +200,7 @@ input {
 .brand img {
   width: 2.75rem;
   height: 2.75rem;
-  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border: 1.5px solid rgba(0, 168, 255, 0.45);
   border-radius: 0.75rem;
   box-shadow: 0 0 18px rgba(0, 168, 255, 0.35), 0 0 28px rgba(255, 31, 110, 0.22);
   object-fit: cover;
@@ -235,25 +235,43 @@ input {
 }
 
 .site-nav a {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
   padding: 0.55rem 0.75rem;
-  border-radius: 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 0.35rem;
   color: var(--muted);
-  font-size: 0.94rem;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
   font-weight: 650;
+  letter-spacing: 0.03em;
   text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
-  background: var(--surface-raised);
-  color: var(--yellow);
+  border-color: rgba(0, 232, 85, 0.42);
+  background: #071912;
+  color: var(--green);
+  text-shadow: 0 0 10px rgba(0, 232, 85, 0.42);
 }
 
 .site-nav a[aria-current="page"] {
-  box-shadow: inset 0 -2px 0 var(--blue);
+  border-color: var(--green);
+  box-shadow: inset 0 -2px 0 var(--green), 0 0 16px -6px var(--green);
+}
+
+.site-nav a[aria-current="page"]::marker {
+  content: "";
 }
 
 main {
@@ -312,16 +330,22 @@ h1 {
 .filter-button,
 .copy-button,
 .like-button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
   border: 1px solid var(--line);
-  border-radius: 0.55rem;
+  border-radius: 0.35rem;
   background: var(--surface);
   color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
   font-weight: 680;
+  letter-spacing: 0.03em;
   line-height: 1.25;
   text-decoration: none;
   cursor: pointer;
@@ -329,7 +353,96 @@ h1 {
     background-color 180ms ease,
     border-color 180ms ease,
     color 180ms ease,
-    box-shadow 180ms ease;
+    box-shadow 180ms ease,
+    text-shadow 180ms ease;
+}
+
+.site-nav a::before,
+.button::before,
+.primary-link::before,
+.secondary-link::before,
+.filter-button::before,
+.copy-button::before,
+.like-button::before,
+.archive summary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(0, 232, 85, 0.08) 0 1px,
+    transparent 1px 3px
+  );
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.site-nav a::after,
+.button::after,
+.primary-link::after,
+.secondary-link::after,
+.filter-button::after,
+.copy-button::after,
+.like-button::after,
+.archive summary::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: -45%;
+  width: 42%;
+  z-index: -1;
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(0, 232, 85, 0.28) 50%,
+    rgba(0, 168, 255, 0.16) 68%,
+    transparent 85%
+  );
+  transform: translateX(-140%);
+  pointer-events: none;
+}
+
+.site-nav a:hover::before,
+.site-nav a[aria-current="page"]::before,
+.button:hover::before,
+.primary-link:hover::before,
+.secondary-link:hover::before,
+.filter-button:hover::before,
+.filter-button[aria-pressed="true"]::before,
+.copy-button:hover::before,
+.like-button:hover:not(:disabled)::before,
+.archive summary:hover::before {
+  opacity: 1;
+}
+
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after,
+.button:hover::after,
+.button:focus-visible::after,
+.primary-link:hover::after,
+.primary-link:focus-visible::after,
+.secondary-link:hover::after,
+.secondary-link:focus-visible::after,
+.filter-button:hover::after,
+.filter-button:focus-visible::after,
+.copy-button:hover::after,
+.copy-button:focus-visible::after,
+.like-button:hover:not(:disabled)::after,
+.like-button:focus-visible::after,
+.archive summary:hover::after {
+  animation: matrix-sweep 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes matrix-sweep {
+  from {
+    transform: translateX(-140%);
+  }
+  to {
+    transform: translateX(420%);
+  }
 }
 
 .button,
@@ -344,10 +457,11 @@ h1 {
 .filter-button:hover,
 .copy-button:hover,
 .like-button:hover:not(:disabled) {
-  border-color: var(--blue);
-  background: var(--surface-raised);
-  color: var(--ink);
-  box-shadow: 0 7px 18px -14px var(--blue);
+  border-color: var(--green);
+  background: #081e12;
+  color: var(--green);
+  text-shadow: 0 0 8px rgba(0, 232, 85, 0.38);
+  box-shadow: 0 0 16px -6px var(--green);
 }
 
 .button-secondary {
@@ -404,9 +518,11 @@ h1 {
 }
 
 .filter-button[aria-pressed="true"] {
-  border-color: var(--yellow);
-  background: #28220f;
-  color: var(--yellow);
+  border-color: var(--green);
+  background: #081e12;
+  color: var(--green);
+  text-shadow: 0 0 9px rgba(0, 232, 85, 0.4);
+  box-shadow: 0 0 15px -5px var(--green);
 }
 
 .feed-list {
@@ -423,7 +539,7 @@ h1 {
   gap: 1.15rem;
   margin: 0;
   padding: 1rem 1.05rem;
-  border: 1.5px solid color-mix(in srgb, var(--row-accent, var(--line)) 42%, rgba(255, 255, 255, 0.14));
+  border: 1.5px solid color-mix(in srgb, var(--row-accent, var(--blue)) 48%, rgba(0, 168, 255, 0.2));
   border-radius: 0.85rem;
   background: var(--card-bg);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.72);
@@ -605,17 +721,28 @@ h1 {
 }
 
 .archive summary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
   padding: 0.55rem 0.75rem;
   border: 1px solid var(--line);
-  border-radius: 0.55rem;
+  border-radius: 0.35rem;
   background: var(--surface);
   color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
   font-weight: 650;
+  letter-spacing: 0.03em;
   cursor: pointer;
   list-style-position: inside;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .archive[open] summary {
@@ -721,7 +848,7 @@ h1 {
   gap: clamp(1rem, 3vw, 1.7rem);
   margin: 0;
   padding: 1rem 1.05rem;
-  border: 1.5px solid color-mix(in srgb, var(--row-accent, var(--line)) 42%, rgba(255, 255, 255, 0.14));
+  border: 1.5px solid color-mix(in srgb, var(--row-accent, var(--blue)) 48%, rgba(0, 168, 255, 0.2));
   border-radius: 0.85rem;
   background: var(--card-bg);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.72);
@@ -815,7 +942,7 @@ h1 {
 .notice strong {
   display: block;
   margin-bottom: 0.25rem;
-  color: #f6e96e;
+  color: var(--yellow);
 }
 
 .guide-section {
@@ -1089,17 +1216,31 @@ h1 {
     scroll-behavior: auto;
   }
 
+  .site-nav a,
   .button,
   .primary-link,
   .secondary-link,
   .filter-button,
   .copy-button,
   .like-button,
+  .archive summary,
   .story,
   .project-row,
   .story-visual,
   .project-image {
     transition: none;
+  }
+
+  .site-nav a::after,
+  .button::after,
+  .primary-link::after,
+  .secondary-link::after,
+  .filter-button::after,
+  .copy-button::after,
+  .like-button::after,
+  .archive summary::after {
+    animation: none !important;
+    display: none;
   }
 
   .update-button:not([hidden]) {

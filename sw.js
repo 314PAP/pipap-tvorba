@@ -1,4 +1,4 @@
-const CACHE_NAME = "pipap-app-v10";
+const CACHE_NAME = "pipap-app-v11";
 const APP_SHELL = [
   "./index.html",
   "./sekce.html",
@@ -14,6 +14,7 @@ const APP_SHELL = [
   "./assets/catalog.js",
   "./assets/guides.js",
   "./assets/motion.js",
+  "./assets/matrix-ui.js",
   "./assets/circuit-trails.js",
   "./assets/pwa.js"
 ];

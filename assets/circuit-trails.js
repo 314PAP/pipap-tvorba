@@ -54,63 +54,60 @@ const FRAGMENT_SHADER = /* glsl */ `
     return mix(cyan, pink, smoothstep(4.0, 5.0, x));
   }
 
+  float edgeBit(vec2 cell, vec2 dir, float threshold) {
+    // Shared edge key: E(cell) == W(cell + (1,0)), N(cell) == S(cell + (0,1))
+    vec2 key = cell * 2.0 + dir;
+    return step(threshold, hash21(key));
+  }
+
   // Returns vec4(traceIntensity, viaRing, flowCoord, cellSeed)
-  vec4 pcbLayer(vec2 fragPx, float cellSize, float lineWidth) {
+  vec4 pcbLayer(vec2 fragPx, float cellSize, float lineWidth, float edgeThreshold) {
     vec2 g = fragPx / cellSize;
     vec2 id = floor(g);
     vec2 uv = fract(g) - 0.5;
 
     float h = hash21(id);
-    float h2 = hash21(id + 17.31);
+    float connE = edgeBit(id, vec2( 1.0,  0.0), edgeThreshold);
+    float connW = edgeBit(id, vec2(-1.0,  0.0), edgeThreshold);
+    float connN = edgeBit(id, vec2( 0.0,  1.0), edgeThreshold);
+    float connS = edgeBit(id, vec2( 0.0, -1.0), edgeThreshold);
+    float count = connE + connW + connN + connS;
 
     float d = 10.0;
     float via = 10.0;
-    float flow = 0.0;
 
-    if (h < 0.24) {
-      d = min(d, sdSegment(uv, vec2(-0.5, 0.0), vec2(0.5, 0.0)));
-      flow = uv.x + 0.5;
-      if (h2 > 0.45) {
-        float dir = h2 > 0.72 ? 0.5 : -0.5;
-        d = min(d, sdSegment(uv, vec2(0.0, 0.0), vec2(0.0, dir)));
-        via = min(via, abs(length(uv) - 0.11));
+    if (count < 0.5) {
+      // Isolated pad on select empty cells
+      if (hash21(id + 7.13) > 0.78) {
+        via = min(via, abs(length(uv) - 0.08));
       }
-    } else if (h < 0.48) {
-      d = min(d, sdSegment(uv, vec2(0.0, -0.5), vec2(0.0, 0.5)));
-      flow = uv.y + 0.5;
-      if (h2 > 0.45) {
-        float dir = h2 > 0.72 ? 0.5 : -0.5;
-        d = min(d, sdSegment(uv, vec2(0.0, 0.0), vec2(dir, 0.0)));
-        via = min(via, abs(length(uv) - 0.11));
+    } else if (count < 1.5) {
+      // Dead-end trace terminated cleanly in a via ring
+      vec2 dir = vec2(connE - connW, connN - connS);
+      d = min(d, sdSegment(uv, dir * 0.5, dir * 0.105));
+      via = min(via, abs(length(uv) - 0.105));
+    } else if (count < 2.5) {
+      if (connE * connW > 0.5) {
+        d = min(d, sdSegment(uv, vec2(-0.5, 0.0), vec2(0.5, 0.0)));
+      } else if (connN * connS > 0.5) {
+        d = min(d, sdSegment(uv, vec2(0.0, -0.5), vec2(0.0, 0.5)));
+      } else {
+        // 45-degree chamfered corner connecting two adjacent edges
+        vec2 pA = vec2(connE - connW, 0.0);
+        vec2 pB = vec2(0.0, connN - connS);
+        vec2 c1 = pA * 0.22;
+        vec2 c2 = pB * 0.22;
+        d = min(d, sdSegment(uv, pA * 0.5, c1));
+        d = min(d, sdSegment(uv, c1, c2));
+        d = min(d, sdSegment(uv, c2, pB * 0.5));
       }
-    } else if (h < 0.70) {
-      float sx = h2 > 0.5 ? 1.0 : -1.0;
-      float sy = hash21(id + 5.7) > 0.5 ? 1.0 : -1.0;
-      vec2 p1 = vec2(-0.5 * sx, 0.0);
-      vec2 p2 = vec2(-0.18 * sx, 0.0);
-      vec2 p3 = vec2(0.0, 0.18 * sy);
-      vec2 p4 = vec2(0.0, 0.5 * sy);
-      d = min(d, sdSegment(uv, p1, p2));
-      d = min(d, sdSegment(uv, p2, p3));
-      d = min(d, sdSegment(uv, p3, p4));
-      via = min(via, abs(length(uv - p2) - 0.085));
-      flow = (uv.x * sx + uv.y * sy) * 0.5 + 0.5;
-    } else if (h < 0.88) {
-      d = min(d, sdSegment(uv, vec2(-0.5, -0.18), vec2(0.5, -0.18)));
-      d = min(d, sdSegment(uv, vec2(-0.5, 0.18), vec2(0.5, 0.18)));
-      via = min(via, abs(length(uv - vec2(0.0, -0.18)) - 0.075));
-      via = min(via, abs(length(uv - vec2(0.0, 0.18)) - 0.075));
-      flow = uv.x + 0.5 + step(0.0, uv.y) * 0.35;
     } else {
-      d = min(d, sdSegment(uv, vec2(-0.5, 0.0), vec2(-0.16, 0.0)));
-      d = min(d, sdSegment(uv, vec2(0.16, 0.0), vec2(0.5, 0.0)));
-      d = min(d, sdSegment(uv, vec2(0.0, -0.5), vec2(0.0, -0.16)));
-      d = min(d, sdSegment(uv, vec2(0.0, 0.16), vec2(0.0, 0.5)));
-      vec2 box = abs(uv) - vec2(0.16);
-      float boxEdge = abs(length(max(box, 0.0)) + min(max(box.x, box.y), 0.0));
-      d = min(d, boxEdge);
-      via = min(via, abs(length(uv) - 0.07));
-      flow = length(uv) * 1.4;
+      // T-junction or 4-way intersection meeting at a central via hub
+      if (connE > 0.5) d = min(d, sdSegment(uv, vec2(0.5, 0.0), vec2(0.115, 0.0)));
+      if (connW > 0.5) d = min(d, sdSegment(uv, vec2(-0.5, 0.0), vec2(-0.115, 0.0)));
+      if (connN > 0.5) d = min(d, sdSegment(uv, vec2(0.0, 0.5), vec2(0.0, 0.115)));
+      if (connS > 0.5) d = min(d, sdSegment(uv, vec2(0.0, -0.5), vec2(0.0, -0.115)));
+      via = min(via, abs(length(uv) - 0.115));
     }
 
     float traceSharp = 1.0 - smoothstep(lineWidth, lineWidth + 0.028, d);
@@ -118,6 +115,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     float viaSharp   = 1.0 - smoothstep(0.018, 0.045, via);
 
     float trace = clamp(traceSharp + traceGlow * 0.48, 0.0, 1.45);
+    float flow = (g.x + g.y) * 0.35;
     return vec4(trace, viaSharp, flow, h);
   }
 
@@ -128,8 +126,8 @@ const FRAGMENT_SHADER = /* glsl */ `
     // Obsidian base matching uploaded Pi logo
     vec3 col = vec3(0.012, 0.012, 0.028);
 
-    vec4 pcbMain = pcbLayer(fragPx, 64.0, 0.026);
-    vec4 pcbSub  = pcbLayer(fragPx + vec2(32.0, 32.0), 32.0, 0.018);
+    vec4 pcbMain = pcbLayer(fragPx, 64.0, 0.026, 0.42);
+    vec4 pcbSub  = pcbLayer(fragPx + vec2(32.0, 32.0), 32.0, 0.018, 0.58);
 
     // Subtle tetromino block inlay grid (homage to Pi logo mosaic)
     vec2 blockId = floor(fragPx / 32.0);
@@ -140,17 +138,15 @@ const FRAGMENT_SHADER = /* glsl */ `
     float tetrominoMask = blockPad * smoothstep(0.62, 0.96, blockHash);
 
     float timeAnim = uReducedMotion > 0.5 ? 0.0 : uTime;
-    float colorIdx = aspectUv.x * 0.72 + aspectUv.y * 0.48 + pcbMain.w * 0.25 + timeAnim * 0.055;
+    float colorIdx = aspectUv.x * 0.72 + aspectUv.y * 0.48 + timeAnim * 0.055;
     vec3 neonColor = piPalette(colorIdx);
     vec3 subColor  = piPalette(colorIdx + 0.36);
 
-    // Flowing animated energy packets
-    float speedMain = 0.55 + pcbMain.w * 0.45;
-    float dirMain   = pcbMain.w > 0.5 ? 1.0 : -1.0;
-    float packet1   = fract(pcbMain.z * 0.75 + pcbMain.w * 3.1 - timeAnim * speedMain * dirMain);
+    // Flowing animated energy packets (continuous across cell boundaries)
+    float packet1   = fract(pcbMain.z - timeAnim * 0.45);
     float pulseMain = smoothstep(0.66, 0.96, packet1) * smoothstep(1.0, 0.94, packet1);
 
-    float packet2   = fract(pcbSub.z * 0.9 + pcbSub.w * 4.7 + timeAnim * 0.85);
+    float packet2   = fract((fragPx.x - fragPx.y) / 96.0 + timeAnim * 0.55);
     float pulseSub  = smoothstep(0.76, 0.97, packet2) * smoothstep(1.0, 0.95, packet2);
 
     // Cursor X-Ray reveal spotlight
@@ -208,9 +204,9 @@ const FRAGMENT_SHADER = /* glsl */ `
     circuitCol += subColor  * subTrace  * (0.20 * reveal);
     circuitCol += subColor  * subVia    * (0.38 * reveal);
 
-    // Bright flowing energy pulses
-    circuitCol += mix(neonColor, vec3(1.0), 0.72) * mainTrace * pulseMain * (1.55 * reveal + 0.09);
-    circuitCol += mix(subColor, vec3(1.0), 0.55)  * subTrace  * pulseSub  * (1.00 * reveal + 0.04);
+    // Bright flowing energy pulses (pure neon without white washout)
+    circuitCol += mix(neonColor, piPalette(colorIdx + 0.14), 0.38) * 1.45 * mainTrace * pulseMain * (1.55 * reveal + 0.09);
+    circuitCol += mix(subColor, piPalette(colorIdx + 0.52), 0.38) * 1.30 * subTrace  * pulseSub  * (1.00 * reveal + 0.04);
 
     // Tetromino block shimmer under cursor / pulse
     circuitCol += neonColor * tetrominoMask * (cursorCore * 0.16 + shockReveal * 0.09);
