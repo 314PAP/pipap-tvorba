@@ -1,6 +1,6 @@
 # Pipap — nástroje srdcem i kódem
 
-Přehledný rozcestník Pipap: úvodní stránka obsahuje kompaktní feed 24 vybraných příspěvků z Facebooku. Hry, aplikace, nástroje a návody mají vlastní sekce.
+Přehledný rozcestník Pipap: úvodní stránka obsahuje kompaktní feed 23 vybraných příspěvků z Facebooku. Hry, aplikace, nástroje a návody mají vlastní sekce.
 
 ▶️ **Otevřít:** https://314pap.github.io/pipap-tvorba/
 
@@ -10,12 +10,13 @@ Přehledný rozcestník Pipap: úvodní stránka obsahuje kompaktní feed 24 vyb
 - `sekce.html?category=games|apps|tools|guides` zobrazuje samostatný katalog.
 - `navod.html?id=...` odděluje postup od kopírovatelného kódu.
 - `assets/catalog.js` obsahuje položky a odkazy, `assets/guides.js` návody a `assets/snippets/` zdrojové soubory.
+- Pro přípravu nových karet s Meta Muse použij [MUSE-PRISPEVKY.md](MUSE-PRISPEVKY.md).
 
 Hry a aplikace se otevírají přímo z karty. Další odkazy, zdrojové příspěvky i lajky jsou vidět rovnou; počty lajků se načítají, až když se karta přiblíží k obrazovce. Náhledy Facebookových příspěvků jsou uložené lokálně v `assets/news/`. Soukromý zdrojový kód není vystaven.
 
-Seznamy používají animaci při načtení z připnuté knihovny Motion přes jsDelivr. Při nastavení `prefers-reduced-motion` se animace nespustí.
+Seznamy používají animaci při načtení z připnuté knihovny Motion přes jsDelivr. Na zařízeních s myší odhaluje pohyb dočasné větvené obvodové stopy s proudící energií; kliknutí rozvine větší desku s centrálním čipem, která se po chvíli stáhne. Při nastavení `prefers-reduced-motion` se kurzorová animace vypne.
 
-Web lze nainstalovat jako PWA. Service worker používá síť přednostně a uloženou statickou kopii jako offline zálohu. Pokud čeká nová verze service workeru, zobrazí se v hlavičce tlačítko aktualizace; jeho spuštění verzi aktivuje a obnoví stránku. Při změně cache aplikace zvyš `CACHE_NAME` v `sw.js`, aby prohlížeče poznaly novou verzi. PWA ikony v `assets/icons/` vycházejí z původního loga `logo.jpg`.
+Web lze nainstalovat jako PWA z adresního řádku nebo nabídky prohlížeče. Service worker používá síť přednostně a uloženou statickou kopii jako offline zálohu. Pokud čeká nová verze service workeru, zobrazí se v hlavičce tlačítko aktualizace; jeho spuštění verzi aktivuje a obnoví stránku. Při změně cache aplikace zvyš `CACHE_NAME` v `sw.js`, aby prohlížeče poznaly novou verzi. PWA ikony v `assets/icons/` vycházejí z původního loga `logo.jpg`.
 
 ## Firebase lajky
 

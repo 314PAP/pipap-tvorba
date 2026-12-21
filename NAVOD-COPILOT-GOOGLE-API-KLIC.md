@@ -1,8 +1,7 @@
 # Návod pro Copilota: ověření Google API klíče v pipap-tvorba
 
-GitHub 21. 12. 2026 v 17:38 upozornil na možný platný Google API klíč
-v repozitáři `314PAP/pipap-tvorba`, soubor `index.html`, řádek 122
-(commit `ad3eadc0`). Klíč sem záměrně nekopírujeme.
+GitHub Secret Scanning upozornil na veřejný Firebase webový API klíč
+v repozitáři `314PAP/pipap-tvorba`. Klíč sem záměrně nekopírujeme.
 
 ## Úkol
 
@@ -24,8 +23,28 @@ v repozitáři `314PAP/pipap-tvorba`, soubor `index.html`, řádek 122
 
 Smazání z aktuálního souboru neodstraní hodnotu z historie commitů. Samo o sobě
 to ale neznamená, že je veřejný Firebase webový klíč kompromitovaný; rozhodující
-jsou jeho typ, omezení a pravidla Firebase. GitHub alert ponech otevřený, dokud
-ověření nepotvrdí správné nastavení nebo bezpečnou rotaci.
+jsou jeho typ, omezení a pravidla Firebase.
+
+## Ověřený stav a odpověď pro Muse
+
+- Hodnota je veřejný Firebase webový API klíč klientské konfigurace, nikoli
+  soukromý service-account klíč. Klient ji potřebuje pro Firebase Auth a
+  Firestore; service-account klíč by na web nikdy nepatřil.
+- V Google Cloud byly ověřeny a nastaveny HTTP referrer restrikce pro čtyři
+  potvrzené referrery a API restrikce pro sedm potřebných Firebase API.
+  Přesné hodnoty zůstávají v Cloud Console a záměrně nejsou kopírovány sem.
+- Produkční původy GitHub Pages a Vercelu jsou povoleny také v autorizovaných
+  doménách Firebase Authentication. Rozhodující seznam je v Google Cloud
+  Console a Firebase Console; další domény nepřidávej odhadem.
+- Klíč nebyl rotován, protože ověření potvrdilo správný veřejný typ a omezení.
+  Po propagaci omezení bylo ověřeno anonymní přihlášení, načtení Firestore
+  lajků i reakce na GitHub Pages, Vercelu a lokálním původu.
+- GitHub Secret Scanning alert č. 1 byl uzavřen jako `false_positive` s
+  vysvětlením, že jde o omezený veřejný Firebase klientský klíč.
+
+Při budoucí změně nejprve ověř skutečné domény a použití v konzolích; nikdy
+nevypisuj hodnotu klíče, nevkládej service-account credentials do klienta a
+neodstraňuj potřebnou Firebase konfiguraci.
 
 ## Otázka pro Muse: bezpečné omezení Firebase webového API klíče
 
@@ -34,18 +53,15 @@ V `assets/app.js` se používá Firebase webová konfigurace pro Firebase
 Authentication a Cloud Firestore. Hodnotu klíče sem nekopíruj ani ji nikde
 jinde nevypisuj.
 
-Prosím ověř a doplň do této sekce. Nevypisuj hodnotu klíče a nic neměň v Google
-Cloud bez potvrzení vlastníka:
+Výsledek ověření:
 
-1. Zda jde o veřejný Firebase webový klíč, který musí zůstat v klientské
-   konfiguraci, nebo o jiný typ klíče. Vysvětli rozdíl oproti soukromému
-   service-account klíči.
-2. Které přesné aplikační a API restrikce jsou kompatibilní s aktuálním
-   použitím Firebase Authentication a Cloud Firestore.
-3. Které skutečné produkční domény je třeba povolit pro GitHub Pages a Vercel;
-   domény neodhaduj, uveď zdroj, podle kterého se mají potvrdit.
-4. Zda je nutné klíč rotovat, nebo stačí omezit jeho použití, a jak ověřit
-   přihlášení a lajky po změně bez výpadku.
-
-Nedoporučuj klíč odstranit, pokud tím přestane fungovat Firebase, a nevkládej
-do odpovědi žádný klíč ani jiný tajný údaj.
+1. Jde o veřejnou Firebase webovou konfiguraci, nikoli o service-account
+   credentials; konfigurace zůstává v klientovi, který ji potřebuje.
+2. Google Cloud ověřil čtyři HTTP referrer restrikce a sedm API restrikcí
+   potřebných pro aktuální použití Firebase. Konkrétní seznam je v konzoli,
+   hodnoty klíče se do návodu nekopírují.
+3. Použij pouze produkční GitHub Pages a Vercel původy uvedené v Google Cloud
+   API key restrictions a Firebase Authentication authorized domains.
+4. Rotace nebyla nutná. Po aplikaci omezení fungovalo anonymní přihlášení,
+   Firestore lajky a reakce na GitHub Pages, Vercelu i lokálním původu.
+   GitHub Secret Scanning alert č. 1 byl vyřešen jako `false_positive`.

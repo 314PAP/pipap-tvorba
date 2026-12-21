@@ -3,6 +3,8 @@
 Datum: 21. 12. 2026
 Autor: Josef Konůpka / Pipap
 
+> Aktuální postup pro přidávání obsahu přes Meta Muse je v [MUSE-PRISPEVKY.md](MUSE-PRISPEVKY.md). Příspěvek o pipap.cz níže zůstává jen jako historický záznam; nezobrazovat ho, dokud uživatel nepotvrdí, že jsou stránky nasazené.
+
 ## Cíl
 
 Rozcestník https://314pap.github.io/pipap-tvorba/ má obsahovat všechny věci zveřejněné na Facebook stránce **Pipap - nástroje srdcem i kódem** (https://www.facebook.com/pipap.tvorba), aby lidé všechno našli na jednom místě a dalo se v tom dobře vyhledávat.
@@ -109,7 +111,7 @@ Kontrola 21. 12. 2026: stránka prošla celá až dolů, celkem **25 publikovan�
 
 ### Ostatní
 
-24. **pipap.cz** — 23. 8. 2025, odkaz na vlastní web https://pipap.cz/
+24. **pipap.cz** — 23. 8. 2025, historický záznam; do rozcestníku zatím nezařazovat
     - Příspěvek: https://www.facebook.com/pipap.tvorba/posts/pfbid09JdncCV5ALjrcFG7MmVuBMQeBZXjahDPGyVUNEkia4KqpZfZaZPn6VnAPRMWhUE1l
 
 25. **Sdílené reel od Lilly Teo** — 18. 5. 2025, bez vlastního textu (na rozcestník nepatří, je tu jen pro úplnost)
@@ -143,7 +145,7 @@ Tyto věci patří na rozcestník také, i když vyšly na profilu, ne na strán
 
 - Facebook stránka: https://www.facebook.com/pipap.tvorba
 - Podpora kafem: https://buymeacoffee.com/pipap (karta dole na rozcestníku)
-- Web: https://www.pipap.cz/
+- Pipap.cz zatím nezařazovat; stránky nejsou nasazené.
 - Rozcestník: https://314pap.github.io/pipap-tvorba/
 
 ## Současné rozdělení rozcestníku
@@ -151,7 +153,7 @@ Tyto věci patří na rozcestník také, i když vyšly na profilu, ne na strán
 - **🎮 Hry:** Vánoční přežití, Neonový 3D Had, GAMBLE HUB, AI kostková výzva
 - **☀️ Aplikace a klid:** Slunce v duši, Novinky na Facebooku
 - Dole: karta **Podpořit Pipap kafem**
-- Patička: Pipap / Slunce v duši ☀️ / pipap.cz
+- Patička: Pipap / Slunce v duši ☀️
 
 ## Úkol pro Copilota
 

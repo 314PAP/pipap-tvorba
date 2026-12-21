@@ -1,7 +1,5 @@
-const installButton = document.querySelector("#install-app");
 const updateButton = document.querySelector("#update-app");
 const status = document.querySelector("#pwa-status");
-let deferredInstallPrompt;
 let registration;
 let reloadAfterControllerChange = false;
 
@@ -29,40 +27,6 @@ async function checkForUpdate() {
   }
 }
 
-window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault();
-  deferredInstallPrompt = event;
-});
-
-window.addEventListener("appinstalled", () => {
-  installButton.hidden = true;
-  showStatus("Pipap je nainstalovaný.");
-});
-
-installButton.addEventListener("click", async () => {
-  if (!deferredInstallPrompt) {
-    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent)
-      || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    showStatus(isIOS
-      ? "V Safari otevři nabídku Sdílet a zvol Přidat na plochu."
-      : "V nabídce prohlížeče vyber Instalovat aplikaci nebo Přidat na plochu.");
-    return;
-  }
-
-  try {
-    const prompt = deferredInstallPrompt;
-    deferredInstallPrompt = undefined;
-    await prompt.prompt();
-    const choice = await prompt.userChoice;
-    showStatus(choice.outcome === "accepted"
-      ? "Pipap je nainstalovaný."
-      : "Instalaci můžeš kdykoliv spustit z nabídky prohlížeče.");
-  } catch (error) {
-    showStatus("Instalaci se nepodařilo spustit. Zkus nabídku prohlížeče.");
-    console.error("PWA install prompt failed", error);
-  }
-});
-
 updateButton.addEventListener("click", () => {
   const waitingWorker = registration?.waiting;
   if (!waitingWorker) {
@@ -88,10 +52,6 @@ navigator.serviceWorker?.addEventListener("controllerchange", () => {
   reloadAfterControllerChange = false;
   window.location.reload();
 });
-
-if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true) {
-  installButton.hidden = true;
-}
 
 if ("serviceWorker" in navigator) {
   try {

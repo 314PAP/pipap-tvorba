@@ -3,8 +3,7 @@ export const categoryNames = {
   apps: "Aplikace",
   tools: "Nástroj",
   guides: "Návod",
-  heart: "Srdcem",
-  other: "Další tvorba"
+  heart: "Srdcem"
 };
 
 export const sections = {
@@ -286,14 +285,5 @@ export const items = [
     description: "Zamyšlení nad DNA, mozkem a srdcem.",
     post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0rUJ5RtceGJ8fasbzXEDwAFqdrZ9YQKLQLsDsaTg7zzh8L9qvBjAbiEsGq7X2MSWWl",
     image: "assets/news/fb-dna-mozek-srdce.jpg"
-  },
-  {
-    id: "pipap-cz",
-    category: "other",
-    date: "2025-08-23",
-    title: "pipap.cz",
-    description: "Můj vlastní web s další tvorbou Pipap.",
-    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid09JdncCV5ALjrcFG7MmVuBMQeBZXjahDPGyVUNEkia4KqpZfZaZPn6VnAPRMWhUE1l",
-    links: [["Navštívit pipap.cz", "https://pipap.cz/"]]
   }
 ];

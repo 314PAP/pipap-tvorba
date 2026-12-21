@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#090812">
+  <meta name="theme-color" content="#030704">
   <meta name="mobile-web-app-capable" content="yes">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -17,6 +17,7 @@
   <script type="module" src="assets/app.js"></script>
   <script type="module" src="assets/pwa.js"></script>
   <script type="module" src="assets/motion.js"></script>
+  <script type="module" src="assets/circuit-trails.js"></script>
 </head>
 <body data-page="section">
   <a class="skip-link" href="#main">Přeskočit na obsah</a>
@@ -26,8 +27,7 @@
         <img src="logo.jpg" alt="" width="44" height="44">
         <span><strong>Pipap</strong><small>Tvořím srdcem i kódem</small></span>
       </a>
-      <div class="pwa-actions" aria-label="Instalace a aktualizace">
-        <button id="install-app" class="button install-button" type="button">Instalovat aplikaci</button>
+      <div class="pwa-actions" aria-label="Aktualizace aplikace">
         <button id="update-app" class="button update-button" type="button" aria-label="Aktualizovat Pipap" hidden>Aktualizovat</button>
       </div>
       <nav class="site-nav" aria-label="Hlavní navigace">
@@ -58,7 +58,6 @@
     <footer class="site-footer">
       <span>Pipap — tvořím srdcem i kódem</span>
       <a href="https://www.facebook.com/pipap.tvorba" target="_blank" rel="noopener noreferrer">Facebook Pipap</a>
-      <a href="https://pipap.cz/" target="_blank" rel="noopener noreferrer">pipap.cz</a>
     </footer>
   </div>
 </body>
