@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#05050c">
 <link rel="icon" type="image/png" href="favicon.png">
 <title>Pipap — nástroje srdcem i kódem</title>
-<meta name="description" content="Hry, malé nástroje, taháky a klidné aplikace od Pipap. Vše zdarma, srdcem i kódem.">
+<meta name="description" content="Hry, aplikace, nástroje, návody a všech 24 vlastních příspěvků Pipap. Vše zdarma, srdcem i kódem.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="Pipap — nástroje srdcem i kódem">
@@ -15,233 +15,364 @@
 <meta property="og:image" content="https://314pap.github.io/pipap-tvorba/og-image.jpg">
 <style>
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f4fa;background:#05050c;min-height:100svh;overflow-x:hidden}
+  :root{color-scheme:dark;--ink:#f4f4fa;--muted:#c9c9dc;--line:#55556b;--panel:#11111d;--cyan:#9be9ff}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#05050c;min-height:100svh;overflow-x:hidden}
   body::before{content:"";position:fixed;inset:0;background:
-    radial-gradient(600px 400px at 15% 0%,rgba(255,60,120,.20),transparent 60%),
-    radial-gradient(700px 450px at 85% 10%,rgba(0,210,255,.18),transparent 60%),
-    radial-gradient(800px 500px at 50% 110%,rgba(170,90,255,.20),transparent 60%);pointer-events:none}
-  main{position:relative;max-width:1040px;margin:0 auto;padding:44px 20px 64px;text-align:center}
-  .logo{width:150px;height:150px;border-radius:36px;box-shadow:0 0 34px rgba(0,220,255,.45),0 0 70px rgba(255,60,120,.35);border:2px solid rgba(255,255,255,.16)}
-  .brand{margin:20px 0 0;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#9be9ff;font-size:13px}
-  h1{font-size:clamp(44px,9vw,72px);line-height:1.02;margin:10px 0 8px;background:linear-gradient(90deg,#ff5c8a,#ffb300,#52ff8f,#00d4ff,#b45cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    radial-gradient(600px 400px at 15% 0%,rgba(255,60,120,.18),transparent 60%),
+    radial-gradient(700px 450px at 85% 10%,rgba(0,210,255,.16),transparent 60%),
+    radial-gradient(800px 500px at 50% 110%,rgba(170,90,255,.16),transparent 60%);pointer-events:none}
+  main{position:relative;max-width:1120px;margin:0 auto;padding:40px 24px 60px}
+  .hero{text-align:center}
+  .logo{width:128px;height:128px;border-radius:32px;box-shadow:0 0 34px rgba(0,220,255,.4),0 0 60px rgba(255,60,120,.3);border:2px solid rgba(255,255,255,.16)}
+  .brand{margin:17px 0 0;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-size:13px}
+  h1{font-size:clamp(44px,9vw,72px);line-height:1.02;margin:8px 0;background:linear-gradient(90deg,#ff5c8a,#ffb300,#52ff8f,#00d4ff,#b45cff);-webkit-background-clip:text;background-clip:text;color:transparent}
   .sub{font-size:clamp(19px,4vw,25px);font-weight:800;margin:0;color:#fff}
-  .lede{font-size:17px;line-height:1.6;color:#c9c9dc;max-width:46ch;margin:14px auto 0}
-  .search{max-width:560px;margin:28px auto 0;text-align:left}
+  .lede{font-size:16px;line-height:1.6;color:var(--muted);max-width:58ch;margin:12px auto 0}
+  .search{max-width:640px;margin:28px auto 0;text-align:left}
   .search label{display:block;margin-bottom:8px;color:#e8e8f4;font-weight:800}
-  .search input{width:100%;padding:14px 16px;border:1px solid #77778f;border-radius:14px;background:#11111d;color:#fff;font:inherit}
-  .search input::placeholder{color:#b4b4c8}
-  .search input:focus-visible,.card a:focus-visible,.card button:focus-visible,footer a:focus-visible{outline:3px solid #9be9ff;outline-offset:3px}
-  .search-status{margin:12px auto 0;color:#ffd2df;font-weight:700}
-  .content-section[hidden]{display:none}
-  h2.section{margin:46px 0 4px;font-size:30px;text-align:left}
-  .section-note{margin:0;text-align:left;color:#9a9ab2;font-weight:600}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:20px;text-align:left}
-  .card{display:block;background:rgba(255,255,255,.055);border:1.5px solid var(--edge,rgba(255,255,255,.16));border-radius:24px;padding:24px;color:inherit;text-decoration:none;box-shadow:0 0 24px var(--glow,rgba(0,0,0,.35));transition:transform .15s ease,box-shadow .15s ease}
-  .card:hover{transform:translateY(-3px);box-shadow:0 0 38px var(--glow,rgba(0,0,0,.45))}
-  .icon{font-size:44px;line-height:1}
-  .card h3{margin:14px 0 8px;font-size:27px}
-  .card p{margin:0;color:#c9c9dc;line-height:1.55;font-weight:600}
-  .card-meta{margin:0 0 8px!important;color:#aaaac0!important;font-size:14px;font-weight:700!important}
-  .card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
-  .go{display:inline-block;font-weight:900;color:var(--edge,#9be9ff);text-decoration:none}
+  .search input{width:100%;min-height:48px;padding:12px 15px;border:1px solid #77778f;border-radius:13px;background:var(--panel);color:#fff;font:inherit}
+  .search input::placeholder{color:#c2c2d3}
+  .search input:focus-visible,.tabs button:focus-visible,.card a:focus-visible,.card button:focus-visible,footer a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  .search-status{min-height:1.5em;margin:10px 0 0;color:#ffd2df;font-weight:700;text-align:center}
+  .tabs{display:flex;gap:8px;max-width:100%;overflow-x:auto;margin:20px auto 0;padding:4px 3px 12px;scrollbar-color:#77778f transparent;scroll-snap-type:x proximity}
+  .tabs button{flex:0 0 auto;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:#11111d;color:#e8e8f4;font:inherit;font-size:14px;font-weight:750;cursor:pointer;scroll-snap-align:start}
+  .tabs button[aria-selected="true"]{border-color:var(--cyan);background:#10232b;color:#d9f8ff;box-shadow:0 0 18px rgba(0,210,255,.16)}
+  .catalog{margin-top:8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:13px;text-align:left}
+  .card{min-width:0;background:rgba(255,255,255,.045);border:1px solid var(--edge,rgba(255,255,255,.18));border-radius:17px;padding:17px 18px;color:inherit;box-shadow:0 8px 22px rgba(0,0,0,.2);transition:transform .15s ease,border-color .15s ease}
+  .card:hover{transform:translateY(-2px);border-color:var(--edge,#9be9ff)}
+  .card[hidden]{display:none}
+  .card-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 8px;color:#c2c2d4;font-size:12px;font-weight:750}
+  .category-label{color:var(--edge,var(--cyan))}
+  .card h2{margin:0 0 6px;font-size:20px;line-height:1.25}
+  .card p{margin:0;color:#d0d0df;font-size:14px;line-height:1.5}
+  .card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px 15px;margin-top:13px}
+  .go{display:inline-flex;align-items:center;min-height:34px;color:var(--edge,var(--cyan));font-size:14px;font-weight:850;text-decoration:none}
   .go:hover{text-decoration:underline;text-underline-offset:4px}
-  .copy-code{padding:8px 11px;border:1px solid var(--edge,#9be9ff);border-radius:10px;background:transparent;color:#f4f4fa;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
-  .copy-code:hover{background:rgba(255,255,255,.09)}
-  .copy-status{flex-basis:100%;min-height:1.4em;margin:0!important;color:#c6f7d8!important;font-size:13px;font-weight:700!important}
-  .code-unavailable{color:#d1d1e2;font-size:14px;font-weight:700}
-  .post-card h3{font-size:23px}
-  .sun{--edge:#ffb35c;--glow:rgba(255,150,60,.28)}
-  .snake{--edge:#52ff8f;--glow:rgba(60,255,140,.24)}
-  .gamble{--edge:#ff5c8a;--glow:rgba(255,60,120,.28)}
-  .dice{--edge:#00d4ff;--glow:rgba(0,210,255,.26)}
-  .xmas{--edge:#ff4d6d;--glow:rgba(255,77,109,.30)}
-  .fb{--edge:#b45cff;--glow:rgba(170,90,255,.28)}
-  .coffee{--edge:#ffd23f;--glow:rgba(255,210,63,.30);max-width:560px;margin:44px auto 0;text-align:center}
-  .coffee h3{font-size:25px}
-  footer{margin-top:52px;font-size:19px;line-height:1.55;color:#e8e8f4}
-  footer a{color:#9be9ff;font-size:15px;font-weight:700}
-  @media(max-width:600px){main{padding:30px 16px 48px}.logo{width:124px;height:124px;border-radius:30px}h2.section{font-size:26px;margin-top:38px}.card{padding:20px;border-radius:20px}.card h3{font-size:24px}.card-actions{gap:12px}}
+  .copy-code,.like-button{min-height:36px;padding:7px 10px;border:1px solid var(--edge,var(--cyan));border-radius:9px;background:transparent;color:#f4f4fa;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+  .copy-code:hover,.like-button:hover{background:rgba(255,255,255,.09)}
+  .like-button[aria-pressed="true"]{background:rgba(255,92,138,.12);color:#ffd2df;border-color:#ff7f9f}
+  .like-button:disabled{opacity:.62;cursor:wait}
+  .copy-status,.like-status{flex-basis:100%;min-height:1.25em;margin:0!important;color:#c6f7d8!important;font-size:12px!important;font-weight:700}
+  .like-status[data-error="true"]{color:#ffd2df!important}
+  .code-unavailable{align-self:center;color:#ddddec;font-size:13px;font-weight:700}
+  .category-games{--edge:#52ff8f}
+  .category-apps{--edge:#ffb35c}
+  .category-tools{--edge:#00d4ff}
+  .category-guides{--edge:#b88cff}
+  .category-heart{--edge:#ff7b9a}
+  .category-other{--edge:#ffd23f}
+  .coffee{max-width:600px;margin:42px auto 0;text-align:center;background:rgba(255,255,255,.045);border:1px solid #ffd23f;border-radius:18px;padding:20px}
+  .coffee h2{margin:0 0 6px;font-size:22px}
+  .coffee p{margin:0;color:var(--muted);line-height:1.55}
+  .coffee .go{margin-top:8px}
+  footer{margin-top:38px;text-align:center;font-size:16px;line-height:1.55;color:#e8e8f4}
+  footer a{color:var(--cyan);font-size:14px;font-weight:750}
+  @media(max-width:600px){main{padding:27px 15px 44px}.logo{width:108px;height:108px;border-radius:27px}.tabs{margin-top:16px}.grid{grid-template-columns:1fr;gap:10px}.card{padding:15px 16px}.card h2{font-size:19px}.card-actions{gap:7px 12px}}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-  <img class="logo" src="logo.jpg" alt="Logo Pipap — barevné neonové pí" width="150" height="150">
-  <p class="brand">Tvořím srdcem i kódem</p>
-  <h1>Pipap</h1>
-  <p class="sub">nástroje srdcem i kódem</p>
-  <p class="lede">Hry, malé nástroje, taháky a klidné aplikace. Vše dávám zdarma, protože mi záleží na tom, aby byly užitečné i pro ostatní.</p>
+  <header class="hero">
+    <img class="logo" src="logo.jpg" alt="Logo Pipap — barevné neonové pí" width="128" height="128">
+    <p class="brand">Tvořím srdcem i kódem</p>
+    <h1>Pipap</h1>
+    <p class="sub">nástroje srdcem i kódem</p>
+    <p class="lede">Hry, malé nástroje, taháky a klidné aplikace. Vše dávám zdarma, protože mi záleží na tom, aby byly užitečné i pro ostatní.</p>
+  </header>
 
   <div class="search">
     <label for="catalog-search">Najdi hru, aplikaci nebo příspěvek</label>
-    <input id="catalog-search" type="search" placeholder="Zkus třeba „vánoční“, „had“ nebo „klid“" autocomplete="off">
+    <input id="catalog-search" type="search" placeholder="Zkus třeba „vánoční“, „had“, „klid“ nebo „kostky“" autocomplete="off">
   </div>
-  <p id="search-status" class="search-status" role="status" aria-live="polite" hidden>Nic jsem nenašel, zkus jiné slovo.</p>
+  <p id="search-status" class="search-status" role="status" aria-live="polite" hidden></p>
 
-  <section class="content-section" data-filter-section aria-labelledby="posts-heading">
-    <h2 class="section" id="posts-heading">💬 Příspěvky a novinky</h2>
-    <p class="section-note">Oznámení z Facebook stránky i profilu, vše přehledně na jednom místě.</p>
-    <div class="grid" aria-label="Příspěvky na Facebooku">
-      <article class="card xmas post-card catalog-item" data-search="Vánoční přežití Betynka hra Facebook stránka">
-        <p class="card-meta">Facebook stránka · 21. 12. 2026</p>
-        <h3>Vánoční přežití</h3>
-        <p>Vánoční dobrodružství s jezevčicí Betynkou. Zvládneš cestu až k 10. levelu?</p>
-        <div class="card-actions">
-          <a class="go" href="https://facebook.com/61575936766863/posts/pfbid0smefZjP8qd47eqotv2DP5DL1i9Ns6K8x5tUs4beb4YVqtTNCeLtTzQrSTDuVssFLl/" target="_blank" rel="noopener noreferrer">Příspěvek na Facebooku →</a>
-          <a class="go" href="https://314pap.github.io/vanocni-preziti/" target="_blank" rel="noopener noreferrer">Hrát zdarma →</a>
-        </div>
-      </article>
-      <article class="card snake post-card catalog-item" data-search="Neonový 3D Had snake boss hra Facebook stránka">
-        <p class="card-meta">Facebook stránka · 19. 12. 2026</p>
-        <h3>Neonový 3D Had</h3>
-        <p>Klasický had v neonovém 3D kabátě. Čeká tě i souboj s bossem.</p>
-        <div class="card-actions">
-          <a class="go" href="https://facebook.com/61575936766863/posts/pfbid02HGvK7djogA9bssiqv4Uq4Jrxktk9h8pWUF8zFBRej6GJkGh7dHqhknzPJDLTFGKHl/" target="_blank" rel="noopener noreferrer">Příspěvek na Facebooku →</a>
-          <a class="go" href="https://had-pipap.vercel.app" target="_blank" rel="noopener noreferrer">Hrát zdarma →</a>
-        </div>
-      </article>
-      <article class="card sun post-card catalog-item" data-search="Slunce v duši klid dýchání aplikace reel Josef Konůpka">
-        <p class="card-meta">Profil Josef Konůpka · 20. 12. 2026</p>
-        <h3>Slunce v duši — 1 minuta klidu</h3>
-        <p>Vánoční dárek: krátké dechové cvičení se sluncem, které roste při nádechu a zmenšuje se při výdechu.</p>
-        <div class="card-actions">
-          <a class="go" href="https://facebook.com/61573827497355/posts/pfbid02aCAxBNPjEoCK6yt7PpjfBGefT73pJLWs4b2rGzzu9dwEoZDeRGehpdnFfbxmTJjjl/" target="_blank" rel="noopener noreferrer">Příspěvek →</a>
-          <a class="go" href="https://facebook.com/reel/1078969341889842/" target="_blank" rel="noopener noreferrer">Přehrát reel →</a>
-        </div>
-      </article>
-      <article class="card fb post-card catalog-item" data-search="Tvořím srdcem i kódem úvodní příspěvek Pipap Josef Konůpka">
-        <p class="card-meta">Profil Josef Konůpka · 20. 12. 2026</p>
-        <h3>Tvořím srdcem i kódem</h3>
-        <p>Úvodní příspěvek o tvorbě Pipap, hrách, aplikacích a nástrojích pro ostatní.</p>
-        <div class="card-actions">
-          <a class="go" href="https://facebook.com/61573827497355/posts/pfbid02umxVM7drHMkXeA4fxgPcY4sgVBVJPv1bAjfATKmwmbK7jGKC7xFSnSrrM2dFpjt4l/" target="_blank" rel="noopener noreferrer">Otevřít příspěvek →</a>
-        </div>
-      </article>
-    </div>
+  <div class="tabs" role="tablist" aria-label="Kategorie tvorby Pipap">
+    <button id="tab-all" type="button" role="tab" aria-selected="true" aria-controls="catalog-grid" data-category="all">Vše</button>
+    <button id="tab-games" type="button" role="tab" aria-selected="false" aria-controls="catalog-grid" data-category="games">🎮 Hry</button>
+    <button id="tab-apps" type="button" role="tab" aria-selected="false" aria-controls="catalog-grid" data-category="apps">☀️ Aplikace</button>
+    <button id="tab-tools" type="button" role="tab" aria-selected="false" aria-controls="catalog-grid" data-category="tools">🛠️ Nástroje</button>
+    <button id="tab-guides" type="button" role="tab" aria-selected="false" aria-controls="catalog-grid" data-category="guides">🧠 Návody a taháky</button>
+    <button id="tab-heart" type="button" role="tab" aria-selected="false" aria-controls="catalog-grid" data-category="heart">❤️ Srdcem</button>
+    <button id="tab-other" type="button" role="tab" aria-selected="false" aria-controls="catalog-grid" data-category="other">✨ Ostatní</button>
+  </div>
+  <section class="catalog" aria-label="Tvorba Pipap">
+    <div id="catalog-grid" class="grid" role="tabpanel" tabindex="0" aria-labelledby="tab-all"></div>
   </section>
 
-  <section class="content-section" data-filter-section aria-labelledby="games-heading">
-    <h2 class="section" id="games-heading">🎮 Hry</h2>
-    <p class="section-note">Neonové hry zdarma, rovnou v prohlížeči. U každé najdeš i zdrojový kód.</p>
-    <div class="grid" aria-label="Hry Pipap">
-    <article class="card xmas catalog-item" data-search="Vánoční přežití Betynka hra">
-      <div class="icon" aria-hidden="true">🎄</div>
-      <h3>Vánoční přežití</h3>
-      <p>Vánoční dobrodružství s jezevčicí Betynkou. Zvládneš cestu až k 10. levelu?</p>
-      <div class="card-actions">
-        <a class="go" href="https://314pap.github.io/vanocni-preziti/" target="_blank" rel="noopener noreferrer">Hrát zdarma →</a>
-        <a class="go" href="https://github.com/314PAP/vanocni-preziti" target="_blank" rel="noopener noreferrer">Zobrazit kód ↗</a>
-        <button class="copy-code" type="button" data-copy-url="https://github.com/314PAP/vanocni-preziti">Kopírovat odkaz na kód</button>
-        <p class="copy-status" aria-live="polite"></p>
-      </div>
-    </article>
-    <article class="card snake catalog-item" data-search="Neonový 3D Had had snake boss">
-      <div class="icon" aria-hidden="true">🐍</div>
-      <h3>Neonový 3D Had</h3>
-      <p>Klasický had v neonovém 3D kabátě. Jak dlouhé skóre zvládneš?</p>
-      <div class="card-actions">
-        <a class="go" href="https://had-pipap.vercel.app" target="_blank" rel="noopener noreferrer">Hrát zdarma →</a>
-        <span class="code-unavailable">Zdrojový kód není veřejný.</span>
-      </div>
-    </article>
-    <article class="card gamble catalog-item" data-search="GAMBLE HUB retro platforma šest her žebříček">
-      <div class="icon" aria-hidden="true">🎰</div>
-      <h3>GAMBLE HUB</h3>
-      <p>Neonová retro herní platforma se šesti hrami a žebříčkem hráčů.</p>
-      <div class="card-actions">
-        <a class="go" href="https://314pap.github.io/GAMBLE-HUB/" target="_blank" rel="noopener noreferrer">Hrát zdarma →</a>
-        <a class="go" href="https://github.com/314PAP/GAMBLE-HUB" target="_blank" rel="noopener noreferrer">Zobrazit kód ↗</a>
-        <button class="copy-code" type="button" data-copy-url="https://github.com/314PAP/GAMBLE-HUB">Kopírovat odkaz na kód</button>
-        <p class="copy-status" aria-live="polite"></p>
-      </div>
-    </article>
-    <article class="card dice catalog-item" data-search="AI kostková výzva kostky hra AI osobnosti chat">
-      <div class="icon" aria-hidden="true">🎲</div>
-      <h3>AI kostková výzva</h3>
-      <p>Interaktivní kostková hra s AI osobnostmi a chatem. Troufneš si na ně?</p>
-      <div class="card-actions">
-        <a class="go" href="https://314pap.github.io/AI-Dice-Challenge/" target="_blank" rel="noopener noreferrer">Hrát zdarma →</a>
-        <a class="go" href="https://github.com/314PAP/AI-Dice-Challenge" target="_blank" rel="noopener noreferrer">Zobrazit kód ↗</a>
-        <button class="copy-code" type="button" data-copy-url="https://github.com/314PAP/AI-Dice-Challenge">Kopírovat odkaz na kód</button>
-        <p class="copy-status" aria-live="polite"></p>
-      </div>
-    </article>
-    </div>
-  </section>
-
-  <section class="content-section" data-filter-section aria-labelledby="apps-heading">
-    <h2 class="section" id="apps-heading">☀️ Aplikace a klid</h2>
-    <p class="section-note">Malé nástroje pro klidnější chvíle.</p>
-    <div class="grid" aria-label="Aplikace Pipap">
-    <article class="card sun catalog-item" data-search="Slunce v duši 1 minuta klidu dech dýchání aplikace">
-      <div class="icon" aria-hidden="true">☀️</div>
-      <h3>Slunce v duši</h3>
-      <p>1 minuta klidu. Sedni si, dýchej se sluncem a na chvíli zpomal. Nádech 4, výdech 6.</p>
-      <div class="card-actions">
-        <a class="go" href="https://314pap.github.io/slunce-v-dusi/" target="_blank" rel="noopener noreferrer">Vyzkoušet zdarma →</a>
-        <a class="go" href="https://github.com/314PAP/slunce-v-dusi" target="_blank" rel="noopener noreferrer">Zobrazit kód ↗</a>
-        <button class="copy-code" type="button" data-copy-url="https://github.com/314PAP/slunce-v-dusi">Kopírovat odkaz na kód</button>
-        <p class="copy-status" aria-live="polite"></p>
-      </div>
-    </article>
-    <a class="card fb catalog-item" data-search="Novinky Facebook Pipap nástroje srdcem i kódem" href="https://www.facebook.com/pipap.tvorba" target="_blank" rel="noopener noreferrer">
-      <div class="icon" aria-hidden="true">❤️</div>
-      <h3>Novinky na Facebooku</h3>
-      <p>Nové hry, nástroje, taháky a zákulisí tvorby. Sleduj stránku Pipap – nástroje srdcem i kódem.</p>
-      <span class="go">Sledovat →</span>
-    </a>
-    </div>
-  </section>
-
-  <a class="card coffee" href="https://buymeacoffee.com/pipap" target="_blank" rel="noopener noreferrer">
-    <div class="icon" aria-hidden="true">☕</div>
-    <h3>Podpořit Pipap kafem</h3>
+  <aside class="coffee">
+    <h2>☕ Podpořit Pipap kafem</h2>
     <p>Pokud ti moje tvorba pomohla nebo tě potěšila, můžeš mi koupit kafe. Děkuju! ❤️</p>
-    <span class="go">Buy Me a Coffee →</span>
-  </a>
+    <a class="go" href="https://buymeacoffee.com/pipap" target="_blank" rel="noopener noreferrer">Buy Me a Coffee →</a>
+  </aside>
 
   <footer>
     Pipap<br>Slunce v duši ☀️<br>
-    <a href="https://www.pipap.cz/">pipap.cz</a>
+    <a href="https://www.pipap.cz/">pipap.cz</a> ·
+    <a href="https://www.facebook.com/pipap.tvorba" target="_blank" rel="noopener noreferrer">Facebook Pipap</a>
   </footer>
 </main>
-<script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+  import { collection, deleteDoc, doc, getCountFromServer, getDoc, getFirestore, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDLYf5tjJFrJ4xqoX0VaXfetIvJnu8hxd8",
+    authDomain: "tvorba-rozcestnik.firebaseapp.com",
+    projectId: "tvorba-rozcestnik",
+    storageBucket: "tvorba-rozcestnik.firebasestorage.app",
+    messagingSenderId: "760421150252",
+    appId: "1:760421150252:web:2aeeec89eba31120662b89"
+  };
+
+  const items = [
+    {id:"pinned-directory",category:"other",icon:"📍",date:"21. 12. 2026",title:"Rozcestník Pipap",description:"Připnutý příspěvek: hry, aplikace a další tvorba přehledně na jednom místě.",search:"rozcestník připnutý facebook stránka",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid037fqZxbwGdjHrBKEeoAYfCkSMRmN4xGzJxAGKDsKd7bDegdAFrFSjQyMhCy7X1pGAl",links:[["Otevřít rozcestník →","https://314pap.github.io/pipap-tvorba/"]]},
+    {id:"vanocni-preziti",category:"games",icon:"🎄",date:"21. 12. 2026",title:"Vánoční přežití",description:"Vánoční dobrodružství s jezevčicí Betynkou. Zvládneš cestu až k 10. levelu?",search:"betynka advent hra 10 level",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid0smefZjP8qd47eqotv2DP5DL1i9Ns6K8x5tUs4beb4YVqtTNCeLtTzQrSTDuVssFLl",links:[["Hrát zdarma →","https://314pap.github.io/vanocni-preziti/"],["Zobrazit kód ↗","https://github.com/314PAP/vanocni-preziti","code"]],like:"vanocni-preziti"},
+    {id:"neonovy-had",category:"games",icon:"🐍",date:"19. 12. 2026",title:"Neonový 3D Had",description:"Klasický had v neonovém 3D kabátě. Čeká tě i souboj s bossem.",search:"snake boss hra",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid02HGvK7djogA9bssiqv4Uq4Jrxktk9h8pWUF8zFBRej6GJkGh7dHqhknzPJDLTFGKHl",links:[["Hrát zdarma →","https://had-pipap.vercel.app/"]],privateCode:true,like:"neonovy-had"},
+    {id:"gamble-hub",category:"games",icon:"🎰",date:"21. 6. 2026",title:"GAMBLE HUB",description:"Neonová retro herní platforma se šesti hrami a žebříčkem hráčů.",search:"gamble hub retro platforma žebříček",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid0329CRUog4n6TohmqWBuDV8vfd2UpT6WP1Gwhz1pQdTBKzqabNvmkW3AqPn1bNZUN6l",links:[["Hrát zdarma →","https://314pap.github.io/GAMBLE-HUB/"],["Zobrazit kód ↗","https://github.com/314PAP/GAMBLE-HUB","code"]],like:"gamble-hub"},
+    {id:"ai-dice-challenge",category:"games",icon:"🎲",date:"",title:"AI kostková výzva",description:"Interaktivní kostková hra s AI osobnostmi a chatem. Troufneš si na ně?",search:"kostky hra AI osobnosti chat",links:[["Hrát zdarma →","https://314pap.github.io/AI-Dice-Challenge/"],["Zobrazit kód ↗","https://github.com/314PAP/AI-Dice-Challenge","code"]],like:"ai-dice-challenge"},
+    {id:"slunce-v-dusi",category:"apps",icon:"☀️",date:"20. 12. 2026",title:"Slunce v duši — 1 minuta klidu",description:"Krátké dechové cvičení. Slunce roste při nádechu a zmenšuje se při výdechu.",search:"dýchání dech nádech výdech aplikace profil reel",post:"https://www.facebook.com/61573827497355/posts/pfbid02aCAxBNPjEoCK6yt7PpjfBGefT73pJLWs4b2rGzzu9dwEoZDeRGehpdnFfbxmTJjjl",postSource:"profil",links:[["Vyzkoušet zdarma →","https://314pap.github.io/slunce-v-dusi/"],["Přehrát reel →","https://www.facebook.com/reel/1078969341889842/"],["Zobrazit kód ↗","https://github.com/314PAP/slunce-v-dusi","code"]],like:"slunce-v-dusi"},
+    {id:"apollo-console-mission",category:"tools",icon:"🚀",date:"15. 7. 2026",title:"ApolloConsoleMission",description:"Terminálová mise, která promění práci v konzoli v malou výpravu.",search:"terminál terminal konzole mise",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid0TeZQTMUPVswtVA3S7R1pnTRUCWyiwb6Arfxe6cscFU3RSquSUaWhwRZz7gqofwjSl"},
+    {id:"streamco2meter",category:"tools",icon:"📡",date:"25. 2. 2026",title:"StreamCo2Meter",description:"Skript pro živé vysílání na YouTube, který měří CO₂ ve streamu.",search:"youtube živé vysílání live oxid uhličitý co2",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid0Q4x7k5ipfb3FhvNMiNkhgPMWV5Y1gEyyVA7DSkfYajrGsgSu5rf1NnKm6gkb8Jjel"},
+    {id:"matrix-terminal",category:"tools",icon:"🟢",date:"19. 2. 2026",title:"Enter the Matrix...",description:"Skript s Matrix efektem přímo v terminálu.",search:"matrix efekt zelený příkazová řádka",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid0D3R83Fzc8gbna82Q92qsBymp5R2Jk4nctxAq8YVj2d1psk6WPtUMWnVu6Y4m1B4gl"},
+    {id:"youtube-scroller",category:"tools",icon:"📱",date:"18. 2. 2026",title:"YouTube SCROLLER",description:"Skript pro pohodlné posouvání YouTube Shorts.",search:"youtube shorts posunování scroll",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid0GSKgfuRMpqimBJ1tNao8WUPxPG3hou7kAh2xcFwBRmJpUFiWz1Q8ov4aERaSXarsl",links:[["Otevřít YouTube Shorts →","https://www.youtube.com/shorts/"]]},
+    {id:"purrping",category:"tools",icon:"🐈",date:"7. 7. 2025",title:"PurrPing",description:"Nástroj nebo skript pro Linux, zveřejněný s přiloženými soubory ke stažení.",search:"linux nástroj skript kočka",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid02uCYFeLKv3GqWnhQGz89JmoQPajwKLniGX9RZ7HB8jkUQ5LjKz6wtXkJGVe98AUjql",links:[["Soubor 1 na Google Drive →","https://drive.google.com/file/d/1Yd8tF3L8VYzIuAG1UlUyPITj007gT2EH/view?usp=sharing"],["Soubor 2 na Google Drive →","https://drive.google.com/file/d/1KxmIj0ga4qyT3Q2qwHymd4DTKf0jc6dR/view?usp=sharing"]]},
+    {id:"mnau-kalkulacka",category:"tools",icon:"🐱",date:"6. 7. 2025",title:"Mnau Kalkulačka",description:"Malá kalkulačka ke stažení.",search:"kalkulačka kalkulator soubor",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid0EB3y74bA5xGziuPP1E53b5rx7dR8VTznm4besFqdLZGeDxq7xCgiDefKsmHKDvhyl",links:[["Stáhnout na Google Drive →","https://drive.google.com/file/d/1FiKZFgfSzVL7-LpMVk6_Px3kHwxu91zU/view?usp=sharing"]]},
+    {id:"gemini-guide",category:"guides",icon:"✨",date:"16. 2. 2026",title:"Vylepši své AI asistenty",description:"Návod, jak zprovoznit a vyladit AI asistenta Gemini.",search:"AI asistent umělá inteligence Gemini",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid02eDZ8fhuD1B9fuMc5su4BQvw5qy4JceWvHCXkbgou1JdG42PtT99t4TVsAV6r5fe3l",links:[["Otevřít Gemini →","https://gemini.google.com/"]]},
+    {id:"photos-to-pdf",category:"guides",icon:"🖼️",date:"30. 7. 2025",title:"Fotky do PDF přes ImageMagick",description:"Návod pro Linux: poskládej fotky do PDF pomocí ImageMagicku.",search:"Linux fotky fotografie obrázky pdf imagemagick Full HD",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid0kFTveGyGvyRtdR1YVdt3TS6f7zSKF6JmkUQhpayknMFr6Vc4XpmupBfwJDb7AbXRl"},
+    {id:"podkast-drive",category:"guides",icon:"☁️",date:"2. 7. 2025",title:"Podkást – tahák k ukládání na Google Drive",description:"Přehledný tahák pro ukládání souborů na Google Disk.",search:"podcast podkást podkast záloha ukládání souborů disk",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid02cxVZa7yyvWHDZC6fiFtQdtFpWe5wK7nvDD1EjU9CCawmZWJe93uwCZrRgaeRLKyLl",links:[["Otevřít tahák na Google Drive →","https://drive.google.com/file/d/1xP5xyesxMDFfJfIPBsGIU8JG4mEgPIAV/view?usp=sharing"]]},
+    {id:"night-light",category:"guides",icon:"🌙",date:"4. 6. 2025",title:"Noční režim / Night Light",description:"Jak zapnout noční osvětlení ve Windows 10.",search:"Windows 10 noční režim světlo night light",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid02nAe6Jc2nRPJnVPSNpVDr4e6Lyg4Y4XziUKeWBJjiHoYUTB9oM7JAEjZe2j7eEyuJl",links:[["Otevřít návod na Google Drive →","https://drive.google.com/file/d/1eTIE-JiCjoJ0Wkwj5GD2huj0EU4uya9F/view?usp=sharing"]]},
+    {id:"mac-screenshot",category:"guides",icon:"📷",date:"4. 6. 2025",title:"ScreenShot pro macOS",description:"Tip na snímky obrazovky na Macu s Karabiner-Elements.",search:"macOS Mac Apple klávesová zkratka screenshot snímek Karabiner Elements",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid0C4C1T4Whfmn1FMyzdZ4vCyJzFscCPHGRLbZxZH11PEteuqZ5oQGFHwEnWMtywQTFl",links:[["Karabiner-Elements →","https://karabiner-elements.pqrs.org/"],["Soubor na Google Drive →","https://drive.google.com/file/d/11X9pQVwtXA2GPFlBn9uHZABcnzf783zn/view?usp=sharing"]]},
+    {id:"restart-kde",category:"guides",icon:"🔄",date:"2. 6. 2025",title:"Restart KDE Plasma",description:"Rychlý tip, jak restartovat prostředí KDE Plasma v Linuxu.",search:"Linux linuxový desktop počítač restart plasmy",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid02ZE9YEdrSpgmcqp3iyLVeNoTVkovrHce7MNTvEVgpVWw4unBv5eioY7WdzxPoXKi4l"},
+    {id:"linux-backup-drive",category:"guides",icon:"💾",date:"1. 6. 2025",title:"Zálohování na Google Disk",description:"Tipy pro zálohování souborů na Google Disku v Linuxu.",search:"Linux záloha zálohování Google Drive disk",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid02cUKLoqG8QYcbRU4GBDKaFKCDgZJpFiUDKE3GXdhAq91hhk3ANAkiuha8HQ25bp3Hl"},
+    {id:"double-commander",category:"guides",icon:"🗂️",date:"1. 6. 2025",title:"Double Commander",description:"Tip na praktický dvoupanelový správce souborů pro Linux.",search:"Linux file manager soubory manažer správce",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid0ZdJSrpkq4ykwVZBu5A32qX25jisV2fsbGxCFhzvwemBepFV3BXcc6g5qKqHcMTL6l"},
+    {id:"voice-diary",category:"guides",icon:"🎙️",date:"1. 6. 2025",title:"Rychlý hlasový deník",description:"Nápad na rychlé zaznamenávání myšlenek v Androidu hlasem.",search:"Android telefon hlas poznámky záznam deník",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid0sZXa5Ec9ntcc47qx6aeGsDkqwRguvfuRVM7J9RJEARPjYhDZNEEG1BuL9E958Jptl"},
+    {id:"herbal-guide",category:"guides",icon:"🌿",date:"16. 5. 2025",title:"Bylinkový tahák – louky a pastviny",description:"Tahák k bylinám z luk a pastvin: kopřiva, pampeliška, sedmikráska a další.",search:"bylinky louka pastvina kopřiva pampeliška sedmikráska",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid023LDgt7ZnwUbFKFFJagyymAKrGrR66CvrejUhtX3Mh84KN6uodTLHV7QsQyFANkzul",links:[["Otevřít tahák na Google Drive →","https://drive.google.com/file/d/1C9AdYiYsxSKQZLJAxm--1iepXZaoG0-s/view?usp=sharing"]]},
+    {id:"aum-ganesha",category:"heart",icon:"🕉️",date:"30. 5. 2025",title:"AUM GANESHA",description:"Meditační mantra pro klidnou chvíli.",search:"aum ganesha meditace mantra",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid0eNcvukSfVXSayiTWUxZXmFBQhJxTALHQrHCjeT2bpVpz98kyvDfxSVojqTUbGHinl"},
+    {id:"jhvH",category:"heart",icon:"✡️",date:"17. 5. 2025",title:"JHVH – יהוה",description:"Duchovní a meditativní příspěvek.",search:"JHVH יהוה duchovní meditace",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid02xLA2gc6Dm3W5ndJUTSwafUhqGQ8TxiPDLPqvuJhZWwLaxx3GqYjA1wYRpYyVyTyJl"},
+    {id:"dna-mozek-srdce",category:"heart",icon:"💞",date:"17. 5. 2025",title:"Možná už to tu bylo...",description:"Zamyšlení nad DNA, mozkem a srdcem.",search:"DNA mozek srdce zamyšlení",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid0rUJ5RtceGJ8fasbzXEDwAFqdrZ9YQKLQLsDsaTg7zzh8L9qvBjAbiEsGq7X2MSWWl"},
+    {id:"pipap-cz",category:"other",icon:"🌐",date:"23. 8. 2025",title:"pipap.cz",description:"Můj vlastní web s další tvorbou Pipap.",search:"web stránky pipap.cz",post:"https://www.facebook.com/pipap.tvorba/posts/pfbid09JdncCV5ALjrcFG7MmVuBMQeBZXjahDPGyVUNEkia4KqpZfZaZPn6VnAPRMWhUE1l",links:[["Navštívit pipap.cz →","https://pipap.cz/"]]},
+    {id:"profile-intro",category:"other",icon:"❤️",date:"20. 12. 2026",title:"Tvořím srdcem i kódem",description:"Úvodní příspěvek o tvorbě Pipap, hrách, aplikacích a nástrojích pro ostatní.",search:"profil Josef Konůpka úvodní",post:"https://www.facebook.com/61573827497355/posts/pfbid02umxVM7drHMkXeA4fxgPcY4sgVBVJPv1bAjfATKmwmbK7jGKC7xFSnSrrM2dFpjt4l/",postSource:"profil"}
+  ];
+
+  const categoryNames = {games:"Hra",apps:"Aplikace",tools:"Nástroj a skript",guides:"Návod a tahák",heart:"Srdcem",other:"Další tvorba"};
   const searchInput = document.querySelector("#catalog-search");
   const searchStatus = document.querySelector("#search-status");
-  const catalogItems = [...document.querySelectorAll(".catalog-item")];
-  const filterSections = [...document.querySelectorAll("[data-filter-section]")];
+  const grid = document.querySelector("#catalog-grid");
+  const tabButtons = [...document.querySelectorAll('[role="tab"]')];
+  const categoryCounts = Object.fromEntries(tabButtons.map((tab) => [tab.dataset.category, items.filter((item) => tab.dataset.category === "all" || item.category === tab.dataset.category).length]));
+  let selectedCategory = "all";
 
   function normalizeText(value) {
     return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("cs");
   }
 
-  searchInput.addEventListener("input", () => {
+  function appendLink(container, label, href) {
+    const link = document.createElement("a");
+    link.className = "go";
+    link.href = href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = label;
+    container.append(link);
+  }
+
+  function createCard(item) {
+    const card = document.createElement("article");
+    card.className = `card category-${item.category}`;
+    card.dataset.category = item.category;
+    card.dataset.search = normalizeText(`${item.title} ${item.description} ${item.search || ""}`);
+
+    const meta = document.createElement("p");
+    meta.className = "card-meta";
+    const label = document.createElement("span");
+    label.className = "category-label";
+    label.textContent = `${item.icon} ${categoryNames[item.category]}`;
+    meta.append(label);
+    if (item.post) {
+      const source = document.createElement("span");
+      source.textContent = `Facebook ${item.postSource || "stránka"}`;
+      meta.append(source);
+    }
+    if (item.date) {
+      const date = document.createElement("span");
+      date.textContent = item.date;
+      meta.append(date);
+    }
+    card.append(meta);
+
+    const heading = document.createElement("h2");
+    heading.textContent = item.title;
+    card.append(heading);
+
+    const description = document.createElement("p");
+    description.textContent = item.description;
+    card.append(description);
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+    if (item.post) appendLink(actions, "Příspěvek na Facebooku →", item.post);
+    for (const [labelText, href, kind] of item.links || []) {
+      appendLink(actions, labelText, href);
+      if (kind === "code") {
+        const copyButton = document.createElement("button");
+        copyButton.className = "copy-code";
+        copyButton.type = "button";
+        copyButton.dataset.copyUrl = href;
+        copyButton.textContent = "Kopírovat odkaz na kód";
+        actions.append(copyButton);
+        const copyStatus = document.createElement("p");
+        copyStatus.className = "copy-status";
+        copyStatus.setAttribute("aria-live", "polite");
+        actions.append(copyStatus);
+      }
+    }
+    if (item.privateCode) {
+      const unavailable = document.createElement("span");
+      unavailable.className = "code-unavailable";
+      unavailable.textContent = "Zdrojový kód není veřejný.";
+      actions.append(unavailable);
+    }
+    if (item.like) {
+      const likeButton = document.createElement("button");
+      likeButton.className = "like-button";
+      likeButton.type = "button";
+      likeButton.dataset.like = item.like;
+      likeButton.disabled = true;
+      likeButton.textContent = "Načítám lajky…";
+      actions.append(likeButton);
+      const likeStatus = document.createElement("p");
+      likeStatus.className = "like-status";
+      likeStatus.setAttribute("aria-live", "polite");
+      actions.append(likeStatus);
+    }
+    card.append(actions);
+    return card;
+  }
+
+  for (const item of items) grid.append(createCard(item));
+
+  function updateTabs() {
+    const activeTab = searchInput.value.trim() ? "all" : selectedCategory;
+    for (const tab of tabButtons) {
+      tab.setAttribute("aria-selected", String(tab.dataset.category === activeTab));
+      tab.textContent = `${tab.dataset.category === "all" ? "Vše" : tab.textContent.replace(/\s·\s\d+$/, "")} · ${categoryCounts[tab.dataset.category]}`;
+    }
+    grid.setAttribute("aria-labelledby", `tab-${activeTab}`);
+  }
+
+  function applyFilters() {
     const query = normalizeText(searchInput.value.trim());
+    const globalSearch = Boolean(query);
     let visibleItems = 0;
-
-    for (const item of catalogItems) {
-      const searchableText = normalizeText(`${item.dataset.search || ""} ${item.textContent}`);
-      item.hidden = !searchableText.includes(query);
-      if (!item.hidden) visibleItems += 1;
+    for (const card of grid.children) {
+      const matchesCategory = globalSearch || selectedCategory === "all" || card.dataset.category === selectedCategory;
+      const matchesQuery = !query || card.dataset.search.includes(query);
+      card.hidden = !matchesCategory || !matchesQuery;
+      if (!card.hidden) visibleItems += 1;
     }
+    searchStatus.hidden = !query;
+    searchStatus.textContent = visibleItems === 0 ? "Nic jsem nenašel, zkus jiné slovo." : visibleItems === 1 ? "Nalezen 1 výsledek." : visibleItems < 5 ? `Nalezeny ${visibleItems} výsledky.` : `Nalezeno ${visibleItems} výsledků.`;
+    updateTabs();
+  }
 
-    for (const section of filterSections) {
-      section.hidden = !section.querySelector(".catalog-item:not([hidden])");
-    }
-    searchStatus.hidden = visibleItems > 0;
-  });
+  for (const tab of tabButtons) {
+    tab.addEventListener("click", () => {
+      selectedCategory = tab.dataset.category;
+      searchInput.value = "";
+      applyFilters();
+    });
+    tab.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const currentIndex = tabButtons.indexOf(tab);
+      const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? tabButtons.length - 1 : (currentIndex + (event.key === "ArrowRight" ? 1 : tabButtons.length - 1)) % tabButtons.length;
+      tabButtons[nextIndex].focus();
+      tabButtons[nextIndex].click();
+    });
+  }
+  searchInput.addEventListener("input", applyFilters);
+  applyFilters();
 
   document.querySelectorAll(".copy-code").forEach((button) => {
     button.addEventListener("click", async () => {
-      const status = button.closest(".card").querySelector(".copy-status");
+      const status = button.parentElement.querySelector(".copy-status");
       try {
         await navigator.clipboard.writeText(button.dataset.copyUrl);
         status.textContent = "Odkaz na zdrojový kód je zkopírovaný.";
+        status.dataset.error = "false";
       } catch {
         status.textContent = "Kopírování se nezdařilo. Otevři repozitář a zkopíruj odkaz ručně.";
+        status.dataset.error = "true";
       }
     });
   });
+
+  const likeButtons = [...document.querySelectorAll("[data-like]")];
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  function setLikeStatus(button, message, isError = false) {
+    const status = button.parentElement.querySelector(".like-status");
+    status.textContent = message;
+    status.dataset.error = String(isError);
+  }
+
+  function renderLikeButton(button, count, liked) {
+    button.disabled = false;
+    button.setAttribute("aria-pressed", String(liked));
+    button.setAttribute("aria-label", `${liked ? "Odebrat lajk" : "To se mi líbí"}; ${count} ${count === 1 ? "lajk" : count >= 2 && count <= 4 ? "lajky" : "lajků"}`);
+    button.innerHTML = `<span aria-hidden="true">${liked ? "♥" : "♡"}</span> <span>${count}</span> <span>${liked ? "Lajkováno" : "To se mi líbí"}</span>`;
+  }
+
+  async function refreshLike(button, uid) {
+    const itemId = button.dataset.like;
+    const userRef = doc(db, "likes", itemId, "users", uid);
+    const countRef = collection(db, "likes", itemId, "users");
+    const [userLike, countSnapshot] = await Promise.all([getDoc(userRef), getCountFromServer(countRef)]);
+    renderLikeButton(button, countSnapshot.data().count, userLike.exists());
+  }
+
+  for (const button of likeButtons) {
+    button.addEventListener("click", async () => {
+      const uid = auth.currentUser?.uid;
+      if (!uid) {
+        setLikeStatus(button, "Přihlášení pro lajky není dostupné. Zkus stránku obnovit.", true);
+        return;
+      }
+      button.disabled = true;
+      setLikeStatus(button, "Ukládám…");
+      const userRef = doc(db, "likes", button.dataset.like, "users", uid);
+      try {
+        if (button.getAttribute("aria-pressed") === "true") {
+          await deleteDoc(userRef);
+        } else {
+          await setDoc(userRef, {createdAt:serverTimestamp()});
+        }
+        await refreshLike(button, uid);
+        setLikeStatus(button, "Lajk je uložen.");
+      } catch (error) {
+        button.disabled = false;
+        setLikeStatus(button, "Lajk se nepodařilo uložit. Zkus to znovu.", true);
+        console.error("Firebase like update failed", error);
+      }
+    });
+  }
+
+  try {
+    const credential = await signInAnonymously(auth);
+    await Promise.all(likeButtons.map((button) => refreshLike(button, credential.user.uid)));
+  } catch (error) {
+    for (const button of likeButtons) {
+      button.disabled = true;
+      button.textContent = "Lajky nejsou dostupné";
+      setLikeStatus(button, "Lajky se nepodařilo načíst. Obnov stránku nebo to zkus později.", true);
+    }
+    console.error("Firebase anonymous sign-in or like loading failed", error);
+  }
 </script>
 </body>
 </html>
