@@ -15,5 +15,12 @@ Centrální rozcestník tvorby Pipap: hry, malé nástroje, taháky a klidné ap
 - ❤️ [Pipap na Facebooku](https://www.facebook.com/pipap.tvorba)
 - ☕ [Podpořit Pipap kafem](https://buymeacoffee.com/pipap)
 
+## Příspěvky a zdrojové kódy
+- Rozcestník obsahuje odkazy na příspěvky z Facebook stránky i profilu a vyhledávání podle názvu a popisu.
+- Karty her a aplikací odkazují na veřejné zdrojové repozitáře; jejich adresu lze zkopírovat tlačítkem.
+
+## Nasazení
+GitHub Pages je nastavené na větev `main` a kořen repozitáře. Každý push do `main` se proto automaticky publikuje na GitHub Pages; `.nojekyll` zajišťuje servírování statického webu bez zpracování Jekyllem.
+
 Pipap  
 Slunce v duši ☀️
