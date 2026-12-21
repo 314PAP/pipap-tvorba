@@ -5,6 +5,7 @@ Centrální rozcestník tvorby Pipap: hry, malé nástroje, taháky a klidné ap
 ▶️ **Otevřít:** https://314pap.github.io/pipap-tvorba/
 
 ## 🎮 Hry
+- 🎄 [Vánoční přežití](https://314pap.github.io/vanocni-preziti/)
 - 🐍 [Neonový 3D Had](https://had-pipap.vercel.app)
 - 🎰 [GAMBLE HUB](https://314pap.github.io/GAMBLE-HUB/)
 - 🎲 [AI kostková výzva](https://314pap.github.io/AI-Dice-Challenge/)
