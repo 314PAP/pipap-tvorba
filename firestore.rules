@@ -7,7 +7,8 @@ service cloud.firestore {
         'neonovy-had',
         'gamble-hub',
         'ai-dice-challenge',
-        'slunce-v-dusi'
+        'slunce-v-dusi',
+        'raketak'
       ];
     }
 
