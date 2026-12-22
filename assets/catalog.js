@@ -27,6 +27,18 @@ export const sections = {
 
 export const items = [
   {
+    id: "raketak",
+    category: "games",
+    date: "2026-12-22",
+    title: "Rakeťák — Orbitální úder",
+    description: "Uhýbej asteroidům a vydrž co nejdéle v nové hře zdarma.",
+    post: "https://facebook.com/61575936766863/posts/pfbid07jfPJ99hzH1vzWNNndpkMooDyZpKdNQx9j78fEsJSXjibEg7CvanpPv687mpDntFl/",
+    image: "assets/news/fb-raketak.jpg",
+    appUrl: "https://314pap.github.io/raketak/",
+    primaryLabel: "Hrát zdarma",
+    likeId: "raketak"
+  },
+  {
     id: "vanocni-preziti",
     category: "games",
     date: "2026-12-21",

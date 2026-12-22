@@ -1,5 +1,7 @@
 # Changelog
 
+2026-12-22 — Přidána karta hry Rakeťák — Orbitální úder
+
 Změny rozcestníku a podkladů pro jeho správu.
 
 - 2026-12-21 — Přepracován PCB shader na bezešvé 3×3 vyhodnocení spojů s IC čipy, vrtanými via otvory a jemnou texturou desky bez ořezu na hranicích buněk.
