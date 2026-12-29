@@ -1,5 +1,6 @@
 # Changelog
 
+2026-12-29 — Přidány karty AURAL a Hudba podle vajbu (YouTube playlisty)
 2026-12-22 — Přidána karta hry Rakeťák — Orbitální úder
 
 Změny rozcestníku a podkladů pro jeho správu.

@@ -27,6 +27,32 @@ export const sections = {
 
 export const items = [
   {
+    id: "aural",
+    category: "apps",
+    date: "2026-12-28",
+    title: "AURAL — 5-4-3-2-1 uzemnění",
+    description: "Relaxační aplikace pro uzemnění 5-4-3-2-1 s hudbou a barevnými skleněnými tlačítky.",
+    post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0fgrR2L1G3rPzxhFMaKABXX7vpsv8NmqFYvL2jVjohFU7Ygvp37W1NDmw6vRWN3CPl",
+    appUrl: "https://314pap.github.io/aural/",
+    primaryLabel: "Vyzkoušet zdarma",
+    links: [
+      ["Přehrát reel", "https://www.facebook.com/reel/1222559140201376"],
+      ["Zobrazit kód", "https://github.com/314PAP/aural", "code"]
+    ],
+    likeId: "aural"
+  },
+  {
+    id: "hudba-podle-vajbu",
+    category: "apps",
+    date: "2026-12-23",
+    title: "Hudba podle vajbu",
+    description: "Moje YouTube playlisty podle nálady: jungle, hip-hop, reggae, dancehall, tekno i chill.",
+    appUrl: "https://www.youtube.com/@314PAP/playlists",
+    primaryLabel: "Poslouchat zdarma",
+    links: [["YouTube kanál PIPAP", "https://www.youtube.com/@314PAP"]],
+    likeId: "hudba-podle-vajbu"
+  },
+  {
     id: "raketak",
     category: "games",
     date: "2026-12-22",
