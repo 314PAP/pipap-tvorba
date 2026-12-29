@@ -30,9 +30,10 @@ export const items = [
     id: "aural",
     category: "apps",
     date: "2026-12-28",
-    title: "AURAL — 5-4-3-2-1 uzemnění",
+    title: "Aural",
     description: "Relaxační aplikace pro uzemnění 5-4-3-2-1 s hudbou a barevnými skleněnými tlačítky.",
     post: "https://www.facebook.com/pipap.tvorba/posts/pfbid0fgrR2L1G3rPzxhFMaKABXX7vpsv8NmqFYvL2jVjohFU7Ygvp37W1NDmw6vRWN3CPl",
+    image: "assets/news/fb-aural.jpg",
     appUrl: "https://314pap.github.io/aural/",
     primaryLabel: "Vyzkoušet zdarma",
     links: [
